@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>MailHub Companion</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="../icons/icon-32.png" alt="" width="24" height="24" class="brand-icon">
+      <div>
+        <h1 class="brand-title">MailHub</h1>
+        <p class="brand-sub" id="browser-label">Browser Companion</p>
+      </div>
+    </div>
+    <span class="status-pill" id="status-pill" data-state="disconnected">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span id="status-text">Offline</span>
+    </span>
+  </header>
+
+  <main class="main">
+    <section class="card" aria-labelledby="accounts-heading">
+      <div class="card-head">
+        <h2 id="accounts-heading">Detected Accounts</h2>
+        <button type="button" class="btn-ghost" id="sync-btn" aria-label="Refresh detected Gmail accounts">
+          Sync now
+        </button>
+      </div>
+      <div id="accounts-list" class="accounts-list">
+        <p class="muted">No signed-in Gmail sessions detected yet.</p>
+      </div>
+      <p class="meta-line" id="last-sync">Last sync: —</p>
+    </section>
+
+    <section class="card" aria-labelledby="bridge-heading">
+      <h2 id="bridge-heading">Desktop Bridge Pairing</h2>
+      <form id="pairing-form" class="form">
+        <div class="field-row">
+          <div class="field">
+            <label for="bridge-port">Local Port</label>
+            <input id="bridge-port" type="number" min="1024" max="65535" value="48921" required>
+          </div>
+          <div class="field">
+            <label for="poll-interval">Poll (sec)</label>
+            <input id="poll-interval" type="number" min="30" max="600" value="30" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="default-label">Default Feed Label</label>
+          <input id="default-label" type="text" value="inbox" placeholder="inbox, important, unread">
+        </div>
+
+        <div class="field">
+          <label for="pairing-token">Pairing Token</label>
+          <input id="pairing-token" type="password" autocomplete="off" placeholder="Paste token from MailHub Desktop">
+        </div>
+
+        <p class="error-box" id="error-box" role="alert" hidden></p>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary" id="connect-btn">Save &amp; Connect</button>
+          <button type="button" class="btn-secondary" id="disconnect-btn">Disconnect</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Scoped to <code>mail.google.com</code> · Localhost only</span>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "com.gmailpulse.bridge",
+  "description": "MailHub Desktop Native Messaging Host (Optional alternative to localhost WebSocket)",
+  "path": "C:\\Program Files\\MailHub\\mailhub-native-host.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://REPLACE_WITH_EXTENSION_ID/"
+  ]
+}

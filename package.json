@@ -1,0 +1,23 @@
+{
+  "name": "gmail-pulse-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Gmail Pulse for Windows — privacy-first desktop mail monitor and cross-browser companion extension",
+  "scripts": {
+    "icons": "python3 scripts/generate_icons.py",
+    "build:protocol": "pnpm --filter @gmail-pulse/protocol build",
+    "build:extension": "pnpm --filter @gmail-pulse/extension build",
+    "build:desktop": "pnpm --filter @gmail-pulse/desktop build",
+    "build": "pnpm build:protocol && pnpm build:extension && pnpm build:desktop",
+    "typecheck": "pnpm --filter @gmail-pulse/protocol typecheck && pnpm --filter @gmail-pulse/extension typecheck && pnpm --filter @gmail-pulse/desktop typecheck",
+    "test": "pnpm --filter @gmail-pulse/extension test && pnpm --filter @gmail-pulse/desktop test",
+    "test:rust": "cargo test --manifest-path desktop-app/src-tauri/crates/pulse-core/Cargo.toml",
+    "dev:desktop": "pnpm --filter @gmail-pulse/desktop dev",
+    "tauri:dev": "pnpm --filter @gmail-pulse/desktop tauri dev",
+    "tauri:build": "pnpm --filter @gmail-pulse/desktop tauri build"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  }
+}

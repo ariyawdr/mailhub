@@ -1,0 +1,21 @@
+[workspace]
+
+[package]
+name = "pulse-core"
+version = "1.0.0"
+edition = "2021"
+description = "Core localhost WebSocket bridge, pairing auth, state diffing, tray badge renderer, and Windows Toast XML builder for Gmail Pulse"
+
+[dependencies]
+axum = { version = "0.7", features = ["ws", "json"] }
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+rand = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tokio-tungstenite = "0.24"
