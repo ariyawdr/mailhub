@@ -44,7 +44,7 @@ jobs:
           pnpm test
           pnpm test:rust
 
-      - name: Build Tauri v2 Windows .msi and .exe installers
+      - name: Build Tauri v2 Windows .exe installer
         shell: pwsh
         run: pnpm tauri:build
 
@@ -52,7 +52,6 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path release-assets | Out-Null
-          Get-ChildItem desktop-app\src-tauri\target\release\bundle\msi\*.msi | Copy-Item -Destination release-assets\
           Get-ChildItem desktop-app\src-tauri\target\release\bundle\nsis\*.exe | Copy-Item -Destination release-assets\
           Compress-Archive -Path browser-extension\dist\chrome\* -DestinationPath release-assets\mailhub-extension-chrome-v1.0.0.zip -Force
           Compress-Archive -Path browser-extension\dist\firefox\* -DestinationPath release-assets\mailhub-extension-firefox-v1.0.0.zip -Force
@@ -74,5 +73,5 @@ jobs:
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag release-assets/* --clobber
           } else {
-            gh release create $tag release-assets/* --title "MailHub v1.0.0 — مدیریت یکپارچه ایمیل‌ها" --notes "خروجی نهایی ویندوز (.exe و .msi) و افزونه‌های Chrome/Edge/Brave و Firefox"
+            gh release create $tag release-assets/* --title "MailHub v1.0.0 — مدیریت یکپارچه ایمیل‌ها" --notes "خروجی نهایی ویندوز (.exe) و افزونه‌های Chrome/Edge/Brave و Firefox"
           }

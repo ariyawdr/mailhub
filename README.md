@@ -28,11 +28,12 @@ MailHub به دلیل محدودیت‌های امنیتی مرورگرهای م
 
 | فایل | کاربرد | لینک |
 | :--- | :--- | :--- |
-| `MailHub_1.0.0_x64-setup.exe` | نصاب ویندوز (NSIS — پیشنهادی) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
-| `MailHub_1.0.0_x64_en-US.msi` | نصاب ویندوز (WiX MSI) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64_en-US.msi) |
-| `MailHub-Android-v1.0.0.apk` | اپلیکیشن اندروید (Android 8.0+، حدود ۲.۱ مگابایت) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
+| `MailHub_1.0.0_x64-setup.exe` | نصاب رسمی ویندوز (نصب آسان بدون نیاز به Admin) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
+| `MailHub-Android-v1.0.0.apk` | اپلیکیشن اندروید (Android 8.0+، حدود ۲.۰۴ مگابایت) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
 | `mailhub-extension-chrome-v1.0.0.zip` | افزونه Chrome / Edge / Brave | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-chrome-v1.0.0.zip) |
 | `mailhub-extension-firefox-v1.0.0.zip` | افزونه Firefox (نسخه ۱۲۱ به بالا) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-firefox-v1.0.0.zip) |
+
+صفحه راهنمای کامل و تصویری (دوزبانه): **[ariyawdr.github.io/mailhub](https://ariyawdr.github.io/mailhub/)** — طراح و توسعه دهنده: **رامونت**
 
 ---
 
@@ -149,11 +150,12 @@ Because modern browsers protect session cookies with App-Bound Encryption / DPAP
 
 | File | Description | Link |
 | :--- | :--- | :--- |
-| `MailHub_1.0.0_x64-setup.exe` | Windows Installer (NSIS — Recommended) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
-| `MailHub_1.0.0_x64_en-US.msi` | Windows Installer (WiX MSI) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64_en-US.msi) |
-| `MailHub-Android-v1.0.0.apk` | Android App (Android 8.0+, ~2.1 MB) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
+| `MailHub_1.0.0_x64-setup.exe` | Windows Installer (easy per-user setup) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
+| `MailHub-Android-v1.0.0.apk` | Android App (Android 8.0+, ~2.04 MB) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
 | `mailhub-extension-chrome-v1.0.0.zip` | Chrome / Edge / Brave Extension | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-chrome-v1.0.0.zip) |
 | `mailhub-extension-firefox-v1.0.0.zip` | Firefox Extension (v121+) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-firefox-v1.0.0.zip) |
+
+Visual bilingual user guide: **[ariyawdr.github.io/mailhub](https://ariyawdr.github.io/mailhub/)** — Designer & Developer: **Ramont**
 
 ---
 

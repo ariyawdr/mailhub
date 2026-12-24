@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      var s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+      var l = localStorage.getItem('mailhub-lang');
+      if (l === 'en') {
+        document.documentElement.lang = 'en';
+        document.documentElement.dir = 'ltr';
+      }
+    } catch (_) {}
+  </script>
+  <title>MailHub — مدیریت یکپارچه ایمیل‌ها | راهنمای کامل و دانلود</title>
+  <meta name="description" content="راهنمای کامل نصب، آموزش بخش‌به‌بخش و دانلود برنامه مدیریت یکپارچه ایمیل‌ها (MailHub) برای ویندوز، اندروید و افزونه‌های مرورگر. طراحی و توسعه توسط رامونت." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+  <link rel="preload" href="assets/fonts/vazirmatn-ar-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/vazirmatn-ar-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">رفتن به محتوای اصلی</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong data-i18n="brandName">مدیریت یکپارچه ایمیل‌ها</strong>
+          <small>MailHub v1.0.0</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#downloads" data-i18n="navDownloads">دانلود</a>
+        <a href="#tour" data-i18n="navTour">بخش‌های برنامه</a>
+        <a href="#guide" data-i18n="navGuide">راهنمای نصب</a>
+        <a href="#faq" data-i18n="navFaq">سؤالات متداول</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="icon-pill" aria-label="Switch language">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span id="lang-toggle-label">EN</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme">
+          <span class="theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+          </span>
+          <span class="visually-hidden theme-label-dark" data-i18n="switchToDark">تغییر به حالت تاریک</span>
+          <span class="visually-hidden theme-label-light" data-i18n="switchToLight">تغییر به حالت روشن</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">همه ایمیل‌های جیمیل و کاری شما، یکجا و همیشه در دسترس</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            برنامه‌ای ساده، سبک و امن برای ویندوز و اندروید که حساب‌های جیمیل و ایمیل‌های کاری (مثل info@) را یکپارچه نشان می‌دهد، کدهای ورود و لینک‌ها را با یک کلیک کپی می‌کند و برای هر پیام جدید اعلان و صدا می‌فرستد.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M3 5.5 10.5 4.4v7.1H3V5.5zm8.5-1.2L21 3v8.5h-9.5V4.3zM3 12.5h7.5v7.1L3 18.5v-6zm8.5 0H21V21l-9.5-1.3v-7.2z"/>
+              </svg>
+              <span data-i18n="ctaWindows">دانلود برای ویندوز (.exe)</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M17.52 9.4 19 6.84a.5.5 0 0 0-.87-.5l-1.5 2.6a9.06 9.06 0 0 0-9.26 0l-1.5-2.6a.5.5 0 0 0-.87.5L6.48 9.4A8.1 8.1 0 0 0 3 16h18a8.1 8.1 0 0 0-3.48-6.6zM8.5 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+              </svg>
+              <span data-i18n="ctaAndroid">دانلود برای اندروید (.apk)</span>
+            </a>
+          </div>
+          <p class="hero-note">
+            <span data-i18n="heroNote">نسخه ۱.۰.۰ · مناسب کاربران عادی (نصب آسان بدون تنظیمات پیچیده) ·</span>
+            <a href="#guide" data-i18n="heroGuideLink">مشاهده آموزش قدم‌به‌قدم</a>
+          </p>
+        </div>
+
+        <div class="hero-visual">
+          <button type="button" class="shot-frame hero-shot-main" data-lightbox="assets/images/desktop-inbox-fa-light.webp" data-caption-fa="نمای اصلی MailHub روی ویندوز (حالت روشن، فارسی RTL)" data-caption-en="MailHub Desktop main tray popup (Light mode, Persian RTL)">
+            <img src="assets/images/desktop-inbox-fa-light.webp" width="860" height="1220" alt="MailHub Windows tray popup showing unified inbox in Persian light mode" />
+          </button>
+          <button type="button" class="shot-frame hero-shot-phone" data-lightbox="assets/images/android-inbox.webp" data-caption-fa="پیش‌نمایش رابط کاربری اندروید (Material Design 3، حالت تاریک)" data-caption-en="MailHub Android UI preview (Material Design 3, Dark mode)">
+            <img src="assets/images/android-inbox.webp" width="680" height="1380" alt="MailHub Android inbox UI preview in dark mode" />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="dlTitle">دانلود فایل‌های رسمی نسخه ۱.۰.۰</h2>
+          <p data-i18n="dlSubtitle">برای ویندوز فقط یک فایل نصاب سبک (.exe) قرار داده شده تا بدون سردرگمی و بدون نیاز به دسترسی مدیر (Admin) به‌سرعت نصب شود.</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card">
+            <div class="dl-meta">
+              <span class="dl-tag" data-i18n="dlTagWin">ویندوز ۱۰ / ۱۱</span>
+              <span class="dl-size">5.48 MB</span>
+            </div>
+            <h3>MailHub_1.0.0_x64-setup.exe</h3>
+            <p data-i18n="dlWinDesc">نصاب رسمی ویندوز برای کاربران عادی؛ نصب روی حساب کاربری فعلی و اجرا در نوار وظیفه.</p>
+            <a class="btn btn-primary btn-block" href="https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe" data-i18n="dlBtn">دانلود مستقیم</a>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-meta">
+              <span class="dl-tag dl-tag-green" data-i18n="dlTagAnd">اندروید ۸ به بالا</span>
+              <span class="dl-size">2.04 MB</span>
+            </div>
+            <h3>MailHub-Android-v1.0.0.apk</h3>
+            <p data-i18n="dlAndDesc">اپلیکیشن سبک اندروید با طراحی متریال گوگل، پشتیبانی کامل از Gmail و ایمیل‌های کاری.</p>
+            <a class="btn btn-primary btn-block" href="https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk" data-i18n="dlBtn">دانلود مستقیم</a>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-meta">
+              <span class="dl-tag" data-i18n="dlTagChr">Chrome / Edge / Brave</span>
+              <span class="dl-size">51.6 KB</span>
+            </div>
+            <h3>mailhub-extension-chrome-v1.0.0.zip</h3>
+            <p data-i18n="dlChrDesc">افزونه همراه برای شناسایی خودکار اکانت‌های جیمیل باز در مرورگر و اتصال به برنامه ویندوز.</p>
+            <a class="btn btn-outline btn-block" href="https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-chrome-v1.0.0.zip" data-i18n="dlBtnZip">دانلود افزونه (.zip)</a>
+          </article>
+
+          <article class="dl-card">
+            <div class="dl-meta">
+              <span class="dl-tag" data-i18n="dlTagFfx">Firefox 121+</span>
+              <span class="dl-size">51.6 KB</span>
+            </div>
+            <h3>mailhub-extension-firefox-v1.0.0.zip</h3>
+            <p data-i18n="dlFfxDesc">نسخه مخصوص مرورگر فایرفاکس با همان قابلیت شناسایی خودکار چند حساب جیمیل.</p>
+            <a class="btn btn-outline btn-block" href="https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-firefox-v1.0.0.zip" data-i18n="dlBtnZip">دانلود افزونه (.zip)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featTitle">چرا استفاده از MailHub ساده و سریع است؟</h2>
+          <p data-i18n="featSubtitle">طراحی‌شده برای دسترسی فوری به مهم‌ترین کارهای روزمره با ایمیل، بدون شلوغی.</p>
+        </div>
+
+        <div class="feat-grid">
+          <div class="feat-item">
+            <h3 data-i18n="f1Title">صندوق یکپارچه چندحسابه</h3>
+            <p data-i18n="f1Body">همه حساب‌های جیمیل شخصی، Google Workspace و ایمیل‌های کاری مثل info@company.com را هم در یک لیست مشترک و هم به‌صورت جداگانه ببینید.</p>
+          </div>
+          <div class="feat-item">
+            <h3 data-i18n="f2Title">کپی کد تایید و لینک بدون باز کردن پیام</h3>
+            <p data-i18n="f2Body">کدهای ورود، ثبت‌نام (OTP) و لینک‌های ورود یا تأیید به‌صورت خودکار تشخیص داده می‌شوند و با یک کلیک روی همان کارت پیام کپی می‌شوند.</p>
+          </div>
+          <div class="feat-item">
+            <h3 data-i18n="f3Title">پاسخ سریع از داخل برنامه</h3>
+            <p data-i18n="f3Body">بدون جابه‌جایی بین تب‌ها، پیام را بخوانید و همان‌جا پاسخ دهید (در ویندوز با میانبر Ctrl+Enter و در اندروید از طریق دکمه پاسخ).</p>
+          </div>
+          <div class="feat-item">
+            <h3 data-i18n="f4Title">اعلان بومی، صدا و حالت سکوت</h3>
+            <p data-i18n="f4Body">به‌ازای هر پیام جدید اعلان و صدای دلخواه پخش می‌شود. می‌توانید ساعات سکوت یا مزاحم نشوید (۳۰ دقیقه، ۱ ساعت یا تا فردا) را فعال کنید.</p>
+          </div>
+          <div class="feat-item">
+            <h3 data-i18n="f5Title">دوزبانه واقعی و دو تم روشن/تاریک</h3>
+            <p data-i18n="f5Body">پشتیبانی کامل از فارسی (راست‌به‌چپ) و انگلیسی (چپ‌به‌راست) با تغییر فوری جهت و فونت خوانای وزیرمتن، در سه حالت روشن، تاریک و سیستم.</p>
+          </div>
+          <div class="feat-item">
+            <h3 data-i18n="f6Title">حریم خصوصی و امنیت</h3>
+            <p data-i18n="f6Body">برنامه ویندوز هیچ کوکی‌ای از مرورگر استخراج نمی‌کند و اطلاعات شما روی هیچ سرور شخص ثالثی ذخیره نمی‌شود؛ رمزهای اندروید هم با AES-256-GCM رمزنگاری می‌شوند.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Tour -->
+    <section id="tour" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="tourTitle">معرفی تصویری تمام بخش‌های برنامه</h2>
+          <p data-i18n="tourSubtitle">برای بزرگ‌نمایی و بررسی جزئیات، روی هر تصویر کلیک کنید.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="App screenshots sections" data-tab-group="tour">
+          <button type="button" role="tab" id="tour-tab-main" aria-selected="true" data-panel="tour-panel-main" data-i18n="tourTabMain">ویندوز — پنجره اصلی</button>
+          <button type="button" role="tab" id="tour-tab-settings" aria-selected="false" data-panel="tour-panel-settings" data-i18n="tourTabSettings">ویندوز — تنظیمات (۴ بخش)</button>
+          <button type="button" role="tab" id="tour-tab-android" aria-selected="false" data-panel="tour-panel-android" data-i18n="tourTabAndroid">اپلیکیشن اندروید</button>
+        </div>
+
+        <!-- Panel 1: Desktop Main -->
+        <div role="tabpanel" id="tour-panel-main" aria-labelledby="tour-tab-main" class="tab-panel">
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb" data-lightbox="assets/images/desktop-inbox-fa-light.webp" data-caption-fa="۱. صندوق ورودی یکپارچه (روشن — فارسی RTL)" data-caption-en="1. Unified Inbox (Light — Persian RTL)">
+                <img src="assets/images/desktop-inbox-fa-light.webp" loading="lazy" width="860" height="1220" alt="Desktop unified inbox light mode" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="s1Title">صندوق ورودی یکپارچه (روشن)</h3>
+                <p data-i18n="s1Desc">با کلیک روی آیکون سینی سیستم باز می‌شود. تب‌های رنگی بالای لیست (همه، info@، Acme، جیمیل)، کادر جستجو و دکمه‌های کپی سریع کد و لینک در دسترس هستند.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb" data-lightbox="assets/images/desktop-inbox-fa-dark.webp" data-caption-fa="۲. حالت تاریک (Dark Mode)" data-caption-en="2. Dark Mode">
+                <img src="assets/images/desktop-inbox-fa-dark.webp" loading="lazy" width="860" height="1220" alt="Desktop unified inbox dark mode" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="s2Title">حالت تاریک (Dark Mode)</h3>
+                <p data-i18n="s2Desc">کنتراست متعادل و چشم‌نواز برای کار طولانی در شب. نشانگر نشست هر حساب (u/0، u/1 و info@) روی هر پیام مشخص است.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb" data-lightbox="assets/images/desktop-inbox-en-light.webp" data-caption-fa="۳. رابط انگلیسی (LTR)" data-caption-en="3. English Interface (LTR)">
+                <img src="assets/images/desktop-inbox-en-light.webp" loading="lazy" width="860" height="1220" alt="Desktop inbox English LTR mode" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="s3Title">پشتیبانی کامل از انگلیسی (LTR)</h3>
+                <p data-i18n="s3Desc">با یک کلیک تمام منوها، جهت چینش و تاریخ‌ها بین فارسی و انگلیسی جابه‌جا می‌شوند.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb" data-lightbox="assets/images/desktop-preview-reply.webp" data-caption-fa="۴. پیش‌نمایش پیام و پاسخ سریع" data-caption-en="4. Message Preview & Quick Reply">
+                <img src="assets/images/desktop-preview-reply.webp" loading="lazy" width="860" height="1220" alt="Desktop email preview and reply composer" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="s4Title">پیش‌نمایش ایمیل و پاسخ سریع</h3>
+                <p data-i18n="s4Desc">متن کامل، لینک‌های قابل کلیک، دکمه‌های خوانده‌شده/بایگانی/حذف، دکمه باز کردن در جیمیل و کادر پاسخ سریع با ارسال توسط Ctrl+Enter.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb" data-lightbox="assets/images/desktop-dnd-menu.webp" data-caption-fa="۵. منوی مزاحم نشوید (DND)" data-caption-en="5. Do Not Disturb Menu">
+                <img src="assets/images/desktop-dnd-menu.webp" loading="lazy" width="860" height="1220" alt="Desktop Do Not Disturb snooze menu" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="s5Title">منوی مزاحم نشوید (DND)</h3>
+                <p data-i18n="s5Desc">بی‌صدا کردن سریع اعلان‌ها برای ۳۰ دقیقه، ۱ ساعت، تا فردا ساعت ۸ صبح یا روشن/خاموش کردن دستی هنگام جلسات و تمرکز.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb" data-lightbox="assets/images/desktop-setup-wizard.webp" data-caption-fa="۶. ویزارد اتصال افزونه مرورگر" data-caption-en="6. Browser Companion Setup Wizard">
+                <img src="assets/images/desktop-setup-wizard.webp" loading="lazy" width="1112" height="1248" alt="Desktop setup wizard with pairing token" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="s6Title">راهنمای اتصال و توکن جفت‌سازی</h3>
+                <p data-i18n="s6Desc">توضیح سه‌مرحله‌ای بارگذاری افزونه، کپی یا بازتولید توکن امنیتی و نمایش وضعیت زنده اتصال به مرورگر.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Panel 2: Desktop Settings -->
+        <div role="tabpanel" id="tour-panel-settings" aria-labelledby="tour-tab-settings" hidden="until-found" class="tab-panel">
+          <div class="gallery-grid gallery-wide">
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb shot-thumb-wide" data-lightbox="assets/images/desktop-settings-bridge.webp" data-caption-fa="تنظیمات ۱: مرورگر و جفت‌سازی" data-caption-en="Settings 1: Browser & Pairing">
+                <img src="assets/images/desktop-settings-bridge.webp" loading="lazy" width="1700" height="1240" alt="Desktop settings browser and pairing tab" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="st1Title">مرورگر و جفت‌سازی</h3>
+                <p data-i18n="st1Desc">مشاهده وضعیت اتصال، تغییر پورت محلی (پیش‌فرض 48921)، بازه بررسی پیام‌ها (۳۰ ثانیه)، برچسب پیش‌فرض، توکن جفت‌سازی و انتخاب حالت افزونه یا OAuth 2.0 اختیاری.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb shot-thumb-wide" data-lightbox="assets/images/desktop-settings-accounts.webp" data-caption-fa="تنظیمات ۲: حساب‌ها و ایمیل کاری" data-caption-en="Settings 2: Accounts & Work Mail">
+                <img src="assets/images/desktop-settings-accounts.webp" loading="lazy" width="1700" height="1240" alt="Desktop settings accounts and work mail tab" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="st2Title">حساب‌ها و ایمیل کاری</h3>
+                <p data-i18n="st2Desc">روشن/خاموش کردن پایش هر حساب، انتخاب برچسب و صدای اختصاصی، و افزودن ایمیل‌های کاری مثل info@company.com (نام مستعار Workspace یا صندوق IMAP/SMTP).</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb shot-thumb-wide" data-lightbox="assets/images/desktop-settings-alerts.webp" data-caption-fa="تنظیمات ۳: اعلان‌ها و صدا" data-caption-en="Settings 3: Alerts & Audio">
+                <img src="assets/images/desktop-settings-alerts.webp" loading="lazy" width="1700" height="1240" alt="Desktop settings notifications and audio tab" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="st3Title">اعلان‌ها، صدا و ساعات سکوت</h3>
+                <p data-i18n="st3Desc">کنترل اعلان بومی ویندوز برای هر پیام، انتخاب زنگ آماده یا آپلود فایل صوتی (.wav/.mp3)، تست اعلان و خوانش صوتی (TTS) و زمان‌بندی ساعات سکوت شبانه.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb shot-thumb-wide" data-lightbox="assets/images/desktop-settings-general.webp" data-caption-fa="تنظیمات ۴: عمومی" data-caption-en="Settings 4: General">
+                <img src="assets/images/desktop-settings-general.webp" loading="lazy" width="1700" height="1240" alt="Desktop settings general tab" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="st4Title">تنظیمات عمومی</h3>
+                <p data-i18n="st4Desc">اجرای خودکار هنگام روشن شدن ویندوز، ادامه کار در پس‌زمینه هنگام بستن پنجره، انتخاب زبان فارسی/انگلیسی، تم روشن/تاریک/سیستم و شفافیت Mica ویندوز ۱۱.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Panel 3: Android App -->
+        <div role="tabpanel" id="tour-panel-android" aria-labelledby="tour-tab-android" hidden="until-found" class="tab-panel">
+          <p class="preview-note" data-i18n="androidPreviewNote">
+            توجه: تصاویر زیر پیش‌نمایش دقیق رابط کاربری Material Design 3 پیاده‌سازی‌شده در کد اندروید MailHub با فونت وزیرمتن هستند.
+          </p>
+          <div class="gallery-grid">
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb shot-thumb-phone" data-lightbox="assets/images/android-connect.webp" data-caption-fa="اندروید ۱: صفحه اتصال حساب (App Password / OAuth 2.0)" data-caption-en="Android 1: Account Connect Screen (App Password / OAuth 2.0)">
+                <img src="assets/images/android-connect.webp" loading="lazy" width="680" height="1380" alt="Android connect screen preview" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="a1Title">اتصال ساده به جیمیل و ایمیل کاری</h3>
+                <p data-i18n="a1Desc">انتخاب بین رمز برنامه گوگل (بدون نیاز به تنظیمات Google Cloud) یا ورود رسمی OAuth 2.0 با کپی مستقیم نام بسته و اثر انگشت SHA-1.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb shot-thumb-phone" data-lightbox="assets/images/android-inbox.webp" data-caption-fa="اندروید ۲: صندوق ورودی مینیمال (حالت تاریک)" data-caption-en="Android 2: Minimal Material 3 Inbox (Dark Mode)">
+                <img src="assets/images/android-inbox.webp" loading="lazy" width="680" height="1380" alt="Android inbox screen preview in dark mode" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="a2Title">صندوق ورودی سریع و جستجو</h3>
+                <p data-i18n="a2Desc">نوار جستجوی گرد متریال، کشوی کناری برای همه پوشه‌ها و برچسب‌ها، کشیدن انگشت برای بایگانی یا حذف، و کپی تک‌کلیک کد ورود و لینک.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button type="button" class="shot-thumb shot-thumb-phone" data-lightbox="assets/images/android-detail.webp" data-caption-fa="اندروید ۳: جزئیات ایمیل، پیوست‌ها و پاسخ" data-caption-en="Android 3: Email Detail, Attachments & Reply">
+                <img src="assets/images/android-detail.webp" loading="lazy" width="680" height="1380" alt="Android message detail screen preview" />
+              </button>
+              <figcaption>
+                <h3 data-i18n="a3Title">نمایش کامل پیام و پیوست‌ها</h3>
+                <p data-i18n="a3Desc">سوئیچ بین نمای اصلی HTML (ایمن و بدون جاوااسکریپت) و متن ساده، کارت برجسته کد تایید، ذخیره پیوست در پوشه Downloads و دکمه پاسخ سریع.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step-by-Step Guide -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="guideTitle">راهنمای گام‌به‌گام نصب و راه‌اندازی</h2>
+          <p data-i18n="guideSubtitle">به ترتیب مراحل زیر پیش بروید تا در کمتر از ۳ دقیقه همه چیز آماده شود.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Installation guide platforms" data-tab-group="guide">
+          <button type="button" role="tab" id="guide-tab-win" aria-selected="true" data-panel="guide-panel-win" data-i18n="gTabWin">۱. نصب در ویندوز</button>
+          <button type="button" role="tab" id="guide-tab-ext" aria-selected="false" data-panel="guide-panel-ext" data-i18n="gTabExt">۲. افزونه مرورگر</button>
+          <button type="button" role="tab" id="guide-tab-and" aria-selected="false" data-panel="guide-panel-and" data-i18n="gTabAnd">۳. نصب در اندروید</button>
+        </div>
+
+        <!-- Guide Panel: Windows -->
+        <div role="tabpanel" id="guide-panel-win" aria-labelledby="guide-tab-win" class="tab-panel">
+          <ol class="steps-list">
+            <li>
+              <h3 data-i18n="gw1Title">دانلود نصاب ویندوز</h3>
+              <p data-i18n="gw1Body">فایل MailHub_1.0.0_x64-setup.exe را از بخش دانلود همین صفحه دریافت کنید. دیگر نیازی به نصب پیش‌نیازهایی مثل Node.js، Rust یا Visual Studio نیست.</p>
+            </li>
+            <li>
+              <h3 data-i18n="gw2Title">اجرای فایل نصب</h3>
+              <p data-i18n="gw2Body">روی فایل دانلودشده دوبار کلیک کنید. اگر ویندوز پیام آبی‌رنگ Windows protected your PC (SmartScreen) را نشان داد، روی More info کلیک کنید و سپس Run anyway را بزنید. (این پیام فقط به این دلیل است که فایل امضای دیجیتال تجاری ندارد.)</p>
+            </li>
+            <li>
+              <h3 data-i18n="gw3Title">پیدا کردن برنامه در سینی سیستم (System Tray)</h3>
+              <p data-i18n="gw3Body">پس از اجرا، آیکون MailHub کنار ساعت ویندوز قرار می‌گیرد. با کلیک چپ روی آن، پاپ‌آپ صندوق ورودی باز می‌شود و با کلیک راست به گزینه‌های همگام‌سازی، مزاحم نشوید، تنظیمات و خروج دسترسی دارید.</p>
+            </li>
+            <li>
+              <h3 data-i18n="gw4Title">کپی توکن جفت‌سازی</h3>
+              <p data-i18n="gw4Body">در برنامه روی دکمه «راهنمای اتصال» در پایین پاپ‌آپ کلیک کنید (یا از تنظیمات ← مرورگر و جفت‌سازی)، دکمه «کپی توکن» را بزنید تا در مرحله بعد داخل افزونه مرورگر قرار دهید.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Guide Panel: Browser Extension -->
+        <div role="tabpanel" id="guide-panel-ext" aria-labelledby="guide-tab-ext" hidden="until-found" class="tab-panel">
+          <ol class="steps-list">
+            <li>
+              <h3 data-i18n="ge1Title">استخراج فایل زیپ افزونه</h3>
+              <p data-i18n="ge1Body">بسته مناسب مرورگر خود (Chrome/Edge/Brave یا Firefox) را دانلود کرده و روی آن راست‌کلیک کنید و Extract All بزنید تا یک پوشه معمولی ساخته شود.</p>
+            </li>
+            <li>
+              <h3 data-i18n="ge2Title">بارگذاری در Chrome / Edge / Brave</h3>
+              <p data-i18n="ge2Body">یکی از آدرس‌های زیر را در نوار آدرس مرورگر باز کنید، گزینه Developer mode را روشن نمایید، روی Load unpacked کلیک کنید و پوشه استخراج‌شده را انتخاب کنید.</p>
+              <div class="copy-chips">
+                <button type="button" class="copy-code" data-copy="chrome://extensions">chrome://extensions</button>
+                <button type="button" class="copy-code" data-copy="edge://extensions">edge://extensions</button>
+                <button type="button" class="copy-code" data-copy="brave://extensions">brave://extensions</button>
+              </div>
+            </li>
+            <li>
+              <h3 data-i18n="ge3Title">یا بارگذاری در Firefox</h3>
+              <p data-i18n="ge3Body">آدرس زیر را در فایرفاکس باز کنید، روی Load Temporary Add-on کلیک کنید و فایل manifest.json داخل پوشه استخراج‌شده را انتخاب نمایید.</p>
+              <div class="copy-chips">
+                <button type="button" class="copy-code" data-copy="about:debugging#/runtime/this-firefox">about:debugging#/runtime/this-firefox</button>
+              </div>
+            </li>
+            <li>
+              <h3 data-i18n="ge4Title">اتصال به برنامه ویندوز</h3>
+              <p data-i18n="ge4Body">روی آیکون افزونه MailHub در نوار بالای مرورگر کلیک کنید، توکن جفت‌سازی را که از برنامه ویندوز کپی کردید بچسبانید و Save & Connect را بزنید. تمام اکانت‌های جیمیل باز در مرورگر خودکار شناسایی می‌شوند.</p>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Guide Panel: Android -->
+        <div role="tabpanel" id="guide-panel-and" aria-labelledby="guide-tab-and" hidden="until-found" class="tab-panel">
+          <ol class="steps-list">
+            <li>
+              <h3 data-i18n="ga1Title">دانلود و نصب فایل APK</h3>
+              <p data-i18n="ga1Body">فایل MailHub-Android-v1.0.0.apk (حدود ۲ مگابایت) را روی گوشی اندروید ۸ به بالا دانلود و باز کنید. در صورت درخواست سیستم، اجازه نصب از این منبع (Install unknown apps) را فعال نمایید.</p>
+            </li>
+            <li>
+              <h3 data-i18n="ga2Title">روش سریع (پیشنهادی): رمز برنامه گوگل</h3>
+              <p data-i18n="ga2Body">در تنظیمات حساب گوگل، تایید دومرحله‌ای را روشن کنید و از لینک زیر یک رمز ۱۶ کاراکتری App Password بسازید. سپس در برنامه MailHub تب «رمز برنامه / کاری» را انتخاب کنید، ایمیل و رمز ۱۶ کاراکتری را وارد کرده و «اتصال به صندوق» را بزنید.</p>
+              <div class="copy-chips">
+                <a class="copy-code" href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener noreferrer">myaccount.google.com/apppasswords</a>
+              </div>
+            </li>
+            <li>
+              <h3 data-i18n="ga3Title">اتصال ایمیل‌های کاری (info@)</h3>
+              <p data-i18n="ga3Body">در همان تب، گزینه «سرور دلخواه» را بزنید و مشخصات IMAP و SMTP دامنه خود (معمولاً پورت‌های 993 و 465) به همراه ایمیل و رمز عبور را وارد کنید.</p>
+            </li>
+            <li>
+              <h3 data-i18n="ga4Title">روش جایگزین: Gmail OAuth 2.0</h3>
+              <p data-i18n="ga4Body">اگر نمی‌خواهید از App Password استفاده کنید، به تب Gmail OAuth 2.0 بروید، مقادیر نام بسته و اثر انگشت SHA-1 را با یک لمس کپی کنید و پس از ساخت کلاینت Android در Google Cloud Console (با فعال‌سازی Gmail API و Custom URI scheme)، شناسه Client ID را وارد نمایید.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-muted">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <h2 data-i18n="faqTitle">سؤالات متداول</h2>
+        </div>
+
+        <div class="accordion">
+          <details>
+            <summary data-i18n="q1">چرا برای ویندوز فقط فایل .exe قرار داده شده و .msi حذف شد؟</summary>
+            <p data-i18n="a1">هر دو فایل دقیقاً همان یک برنامه را نصب می‌کردند. فایل .msi بیشتر مخصوص شبکه‌های اداری و نصب گروهی توسط مدیر سیستم است، اما فایل .exe سبک‌تر است، بدون نیاز به دسترسی Admin نصب می‌شود و برای کاربران عادی بسیار ساده‌تر است.</p>
+          </details>
+          <details>
+            <summary data-i18n="q2">آیا پیام هشدار SmartScreen در ویندوز نشانه ویروس است؟</summary>
+            <p data-i18n="a2">خیر. این پیام فقط به‌دلیل نداشتن گواهی امضای دیجیتال تجاری (که هزینه سالانه دارد) نمایش داده می‌شود. تمام کد منبع پروژه به‌صورت عمومی در گیت‌هاب قابل بررسی است و بیلد نهایی هم مستقیماً توسط GitHub Actions ساخته می‌شود.</p>
+          </details>
+          <details>
+            <summary data-i18n="q3">آیا MailHub به رمز عبور یا کوکی‌های مرورگر من دسترسی دارد؟</summary>
+            <p data-i18n="a3">در نسخه ویندوز، هیچ کوکی‌ای از روی هارد خوانده یا رمزگشایی نمی‌شود و ارتباط بین افزونه و برنامه فقط روی آدرس داخلی رایانه خودتان (127.0.0.1:48921) با توکن امنیتی انجام می‌شود. در اندروید نیز رمز و توکن‌ها با استاندارد AES-256-GCM در Android Keystore رمزنگاری می‌شوند.</p>
+          </details>
+          <details>
+            <summary data-i18n="q4">چگونه ایمیل‌های کاری مثل info@company.com را اضافه کنم؟</summary>
+            <p data-i18n="a4">در ویندوز به تنظیمات ← حساب‌ها و ایمیل کاری بروید و نشانی ایمیل را به‌عنوان نام مستعار Google Workspace (مثل فیلتر to:info@company.com) یا حساب IMAP/SMTP اضافه کنید. در اندروید نیز از گزینه «سرور دلخواه» در صفحه اتصال استفاده کنید.</p>
+          </details>
+          <details>
+            <summary data-i18n="q5">اگر پنجره ویندوز را ببندم آیا اعلان‌ها قطع می‌شوند؟</summary>
+            <p data-i18n="a5">خیر. به‌صورت پیش‌فرض با بستن پنجره، برنامه به سینی سیستم (کنار ساعت) منتقل می‌شود و در پس‌زمینه به پایش پیام‌های جدید، نمایش نوتیفیکیشن و پخش صدا ادامه می‌دهد. برای خروج کامل از کلیک راست روی آیکون سینی و گزینه Quit MailHub استفاده کنید.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Signature Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="signature-block">
+        <span class="signature-label" data-i18n="sigLabel">طراح و توسعه دهنده</span>
+        <strong class="signature-brand" data-i18n="sigBrand">رامونت</strong>
+        <p class="signature-sub" data-i18n="sigSub">MailHub — مدیریت یکپارچه ایمیل‌ها · نسخه ۱.۰.۰</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://github.com/ariyawdr/mailhub" target="_blank" rel="noopener noreferrer" data-i18n="footerRepo">مخزن گیت‌هاب</a>
+        <a href="https://github.com/ariyawdr/mailhub/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">صفحه انتشارها</a>
+        <a href="#top" data-i18n="footerTop">بازگشت به بالا</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <dialog id="lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption"></p>
+        <button type="button" id="lightbox-close" class="icon-btn" aria-label="Close preview">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
