@@ -30,6 +30,7 @@ MailHub به دلیل محدودیت‌های امنیتی مرورگرهای م
 | :--- | :--- | :--- |
 | `MailHub_1.0.0_x64-setup.exe` | نصاب ویندوز (NSIS — پیشنهادی) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
 | `MailHub_1.0.0_x64_en-US.msi` | نصاب ویندوز (WiX MSI) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64_en-US.msi) |
+| `MailHub-Android-v1.0.0.apk` | اپلیکیشن اندروید (Android 8.0+، حدود ۲.۱ مگابایت) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
 | `mailhub-extension-chrome-v1.0.0.zip` | افزونه Chrome / Edge / Brave | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-chrome-v1.0.0.zip) |
 | `mailhub-extension-firefox-v1.0.0.zip` | افزونه Firefox (نسخه ۱۲۱ به بالا) | [دانلود](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-firefox-v1.0.0.zip) |
 
@@ -109,6 +110,14 @@ flowchart LR
 - اجرای `build`، `typecheck`، تست‌های Vitest و تست‌های `cargo test` روی `pulse-core`.
 - تولید فایل‌های نصبی `.msi` و `.exe` با `tauri build`، بسته‌بندی افزونه‌های Chrome و Firefox در فایل‌های `.zip`، آپلود Artifact و انتشار خودکار GitHub Release (`v1.0.0`).
 
+#### ۱۰. اپلیکیشن اندروید (`android-app/`)
+- برنامه بومی اندروید ساخته‌شده با **Kotlin**، **Jetpack Compose** و **Material Design 3** (پشتیبانی از حالت روشن، تاریک و سیستم، زبان **فارسی RTL** و **English LTR** و تایپوگرافی استاندارد `Vazirmatn`).
+- دو روش رسمی اتصال به جیمیل و ایمیل کاری:
+  - **رمز برنامه گوگل / IMAP & SMTP:** مناسب Gmail (بدون نیاز به Google Cloud) و ایمیل‌های کاری (`info@company.com`).
+  - **Gmail REST API v1 + OAuth 2.0 (PKCE با Chrome Custom Tabs):** نمایش نام بسته، اثر انگشت `SHA-1` و آدرس بازگشت با کپی تک‌کلیک.
+- دریافت کامل پوشه‌ها و برچسب‌های سفارشی، لیست پیام‌ها با صفحه‌بندی و جستجو، ژست کشیدن (Swipe) برای بایگانی/حذف، کپی سریع کد ورود (OTP) و لینک‌ها، نمایش امن ایمیل HTML و متن ساده، ذخیره پیوست‌ها در پوشه `Downloads`، ارسال و پاسخ، ذخیره‌سازی رمزنگاری‌شده (`AES-256-GCM`) و بررسی دوره‌ای پس‌زمینه (`WorkManager`).
+- بیلد خودکار APK در `.github/workflows/build-android.yml` با R8 و انتشار در Release `v1.0.0`.
+
 ---
 
 ### راهنمای سریع نصب و راه‌اندازی
@@ -142,6 +151,7 @@ Because modern browsers protect session cookies with App-Bound Encryption / DPAP
 | :--- | :--- | :--- |
 | `MailHub_1.0.0_x64-setup.exe` | Windows Installer (NSIS — Recommended) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
 | `MailHub_1.0.0_x64_en-US.msi` | Windows Installer (WiX MSI) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64_en-US.msi) |
+| `MailHub-Android-v1.0.0.apk` | Android App (Android 8.0+, ~2.1 MB) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
 | `mailhub-extension-chrome-v1.0.0.zip` | Chrome / Edge / Brave Extension | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-chrome-v1.0.0.zip) |
 | `mailhub-extension-firefox-v1.0.0.zip` | Firefox Extension (v121+) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-firefox-v1.0.0.zip) |
 
@@ -204,6 +214,14 @@ Organized into four tabs:
 - Runs on `windows-latest` with Node.js 22, pnpm 12.21.0, and Rust stable.
 - Executes workspace builds, TypeScript checks, Vitest suites, and `cargo test` for `pulse-core`.
 - Builds `.msi` and `.exe` Windows installers, zips Chrome and Firefox extensions, uploads workflow artifacts, and publishes GitHub Release `v1.0.0`.
+
+#### 10. Android App (`android-app/`)
+- Native Android app built with **Kotlin**, **Jetpack Compose**, and **Material Design 3** (Light, Dark, and System themes, **Persian RTL** & **English LTR**, and bundled `Vazirmatn` typography).
+- Two official Gmail & work email connection methods:
+  - **App Password / IMAP & SMTP:** Works with Gmail (zero Google Cloud setup) and custom business mailboxes (`info@company.com`).
+  - **Gmail REST API v1 + OAuth 2.0 (PKCE via Chrome Custom Tabs):** Displays package name, live `SHA-1` fingerprint, and redirect URI with 1-tap copy.
+- Full folder/label listing, paginated inbox & search, swipe actions (Archive / Delete), 1-tap OTP & link copy chips, sandboxed HTML and plain-text viewer, attachment download to `Downloads`, compose/reply, encrypted credential storage (`AES-256-GCM`), and periodic `WorkManager` notifications.
+- Automated R8 release APK build and GitHub Release upload via `.github/workflows/build-android.yml`.
 
 ---
 

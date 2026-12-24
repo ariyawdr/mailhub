@@ -1,0 +1,66 @@
+name: Build Android APK (MailHub)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/build-android.yml'
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.8'
+
+      - name: Run unit tests & build release APK
+        env:
+          MAILHUB_KEYSTORE_PASSWORD: ${{ secrets.MAILHUB_KEYSTORE_PASSWORD }}
+          MAILHUB_KEY_ALIAS: ${{ secrets.MAILHUB_KEY_ALIAS }}
+          MAILHUB_KEY_PASSWORD: ${{ secrets.MAILHUB_KEY_PASSWORD }}
+        run: |
+          gradle testDebugUnitTest assembleRelease --no-daemon --stacktrace
+          mkdir -p ../android-release-assets
+          cp app/build/outputs/apk/release/app-release.apk ../android-release-assets/MailHub-Android-v1.0.0.apk
+          ls -lh ../android-release-assets/
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mailhub-android-apk
+          path: android-release-assets/MailHub-Android-v1.0.0.apk
+
+      - name: Publish APK to GitHub Release (v1.0.0)
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.0"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" android-release-assets/MailHub-Android-v1.0.0.apk --clobber
+          else
+            gh release create "$TAG" android-release-assets/MailHub-Android-v1.0.0.apk \
+              --title "MailHub v1.0.0 — مدیریت یکپارچه ایمیل‌ها" \
+              --notes "نسخه ویندوز و اندروید MailHub"
+          fi
