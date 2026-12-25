@@ -151,7 +151,7 @@ Because modern browsers protect session cookies with App-Bound Encryption / DPAP
 | File | Description | Link |
 | :--- | :--- | :--- |
 | `MailHub_1.0.0_x64-setup.exe` | Windows Installer (easy per-user setup) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
-| `MailHub-Android-v1.0.0.apk` | Android App (Android 8.0+, ~2.24 MB) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
+| `MailHub-Android-v1.0.0.apk` | Android App (Android 8.0+, ~2.38 MB) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
 | `mailhub-extension-chrome-v1.0.0.zip` | Chrome / Edge / Brave Extension | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-chrome-v1.0.0.zip) |
 | `mailhub-extension-firefox-v1.0.0.zip` | Firefox Extension (v121+) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-firefox-v1.0.0.zip) |
 
