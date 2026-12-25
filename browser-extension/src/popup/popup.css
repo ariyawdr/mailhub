@@ -1,3 +1,33 @@
+/* Ramont Sans v2.0 (Square dot style, Auto OpenType locl FAR digits, SIL OFL 1.1) */
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/RamontSansSquare-Auto-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/RamontSansSquare-Auto-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/RamontSansSquare-Auto-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/RamontSansSquare-Auto-Bold.woff2') format('woff2');
+}
+
 /* Farsify UI palette tokens (obsidian / ivory / monochrome CTA / ocean accent) */
 :root {
   color-scheme: light dark;
@@ -31,6 +61,13 @@
   letter-spacing: 0 !important;
 }
 
+[dir='ltr'],
+[lang='en'],
+code,
+.account-email {
+  font-feature-settings: "locl" 0;
+}
+
 html,
 body {
   margin: 0;
@@ -38,7 +75,7 @@ body {
   width: 364px;
   background: var(--bg);
   color: var(--text);
-  font: 12.5px/1.5 'Vazirmatn', 'Segoe UI Variable Text', 'Segoe UI', Tahoma, system-ui, sans-serif;
+  font: 12.5px/1.5 'Ramont Sans Auto', 'Segoe UI Variable Text', 'Segoe UI', Tahoma, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -11,6 +11,7 @@ async function buildTarget(target) {
   const outDir = path.join(distRoot, target);
   await mkdir(path.join(outDir, 'popup'), { recursive: true });
   await mkdir(path.join(outDir, 'icons'), { recursive: true });
+  await mkdir(path.join(outDir, 'fonts'), { recursive: true });
 
   await Promise.all([
     esbuild.build({
@@ -49,6 +50,9 @@ async function buildTarget(target) {
       path.join(outDir, 'popup', 'popup.css'),
     ),
     cp(path.join(root, 'public', 'icons'), path.join(outDir, 'icons'), {
+      recursive: true,
+    }),
+    cp(path.join(root, 'public', 'fonts'), path.join(outDir, 'fonts'), {
       recursive: true,
     }),
   ]);

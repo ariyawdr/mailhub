@@ -112,7 +112,7 @@ flowchart LR
 - تولید فایل نصبی `.exe` (NSIS) با `tauri build`، بسته‌بندی افزونه‌های Chrome و Firefox در فایل‌های `.zip`، آپلود Artifact و انتشار خودکار GitHub Release (`v1.0.0`).
 
 #### ۱۰. اپلیکیشن اندروید (`android-app/`)
-- برنامه بومی اندروید ساخته‌شده با **Kotlin**، **Jetpack Compose** و **Material Design 3** (پشتیبانی از حالت روشن، تاریک و سیستم، زبان **فارسی RTL** و **English LTR** و تایپوگرافی استاندارد `Vazirmatn`).
+- برنامه بومی اندروید ساخته‌شده با **Kotlin**، **Jetpack Compose** و **Material Design 3** (پشتیبانی از حالت روشن، تاریک و سیستم، زبان **فارسی RTL** و **English LTR** و تایپوگرافی اختصاصی `Ramont Sans v2.0`).
 - دو روش رسمی اتصال به جیمیل و ایمیل کاری:
   - **رمز برنامه گوگل / IMAP & SMTP:** مناسب Gmail (بدون نیاز به Google Cloud) و ایمیل‌های کاری (`info@company.com`).
   - **Gmail REST API v1 + OAuth 2.0 (PKCE با Chrome Custom Tabs):** نمایش نام بسته، اثر انگشت `SHA-1` و آدرس بازگشت با کپی تک‌کلیک.
@@ -215,10 +215,10 @@ Organized into four tabs:
 #### 9. CI/CD Pipeline (`.github/workflows/build-windows.yml`)
 - Runs on `windows-latest` with Node.js 22, pnpm 12.21.0, and Rust stable.
 - Executes workspace builds, TypeScript checks, Vitest suites, and `cargo test` for `pulse-core`.
-- Builds `.msi` and `.exe` Windows installers, zips Chrome and Firefox extensions, uploads workflow artifacts, and publishes GitHub Release `v1.0.0`.
+- Builds the `.exe` (NSIS) Windows installer, zips Chrome and Firefox extensions, uploads workflow artifacts, and publishes GitHub Release `v1.0.0`.
 
 #### 10. Android App (`android-app/`)
-- Native Android app built with **Kotlin**, **Jetpack Compose**, and **Material Design 3** (Light, Dark, and System themes, **Persian RTL** & **English LTR**, and bundled `Vazirmatn` typography).
+- Native Android app built with **Kotlin**, **Jetpack Compose**, and **Material Design 3** (Light, Dark, and System themes, **Persian RTL** & **English LTR**, and bundled `Ramont Sans v2.0` typography).
 - Two official Gmail & work email connection methods:
   - **App Password / IMAP & SMTP:** Works with Gmail (zero Google Cloud setup) and custom business mailboxes (`info@company.com`).
   - **Gmail REST API v1 + OAuth 2.0 (PKCE via Chrome Custom Tabs):** Displays package name, live `SHA-1` fingerprint, and redirect URI with 1-tap copy.
@@ -289,6 +289,6 @@ pnpm icons          # Regenerate PNG and ICO icon assets
 | :--- | :--- |
 | Desktop Shell | Tauri v2, Rust, `tauri-winrt-notification`, `window-vibrancy` |
 | Bridge Core | Axum, Tokio, Serde, `pulse-core` |
-| Frontend UI | React 19, TypeScript, Tailwind CSS v4, Material Symbols Rounded, Vazirmatn, Inter |
+| Frontend UI | React 19, TypeScript, Tailwind CSS v4, Material Symbols Rounded, Ramont Sans v2.0 (SIL OFL 1.1) |
 | Browser Extension | Manifest V3, esbuild (Chrome / Edge / Brave / Firefox 121+) |
 | Testing & CI | Vitest, Cargo Test, GitHub Actions (`windows-latest`) |

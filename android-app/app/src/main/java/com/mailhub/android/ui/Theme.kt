@@ -15,26 +15,27 @@ import androidx.compose.ui.unit.sp
 import com.mailhub.android.R
 import com.mailhub.android.data.ThemeMode
 
-val VazirmatnFamily = FontFamily(
-    Font(R.font.vazirmatn_regular, FontWeight.Normal),
-    Font(R.font.vazirmatn_medium, FontWeight.Medium),
-    Font(R.font.vazirmatn_semibold, FontWeight.SemiBold),
-    Font(R.font.vazirmatn_bold, FontWeight.Bold)
+// Ramont Sans v2.0 (Square dot style, Auto OpenType locl FAR digits, SIL OFL 1.1)
+val RamontSansFamily = FontFamily(
+    Font(R.font.ramont_sans_regular, FontWeight.Normal),
+    Font(R.font.ramont_sans_medium, FontWeight.Medium),
+    Font(R.font.ramont_sans_semibold, FontWeight.SemiBold),
+    Font(R.font.ramont_sans_bold, FontWeight.Bold)
 )
 
 // Zero letterSpacing preserves proper Persian glyph shaping across all Material 3 roles.
 private val MailHubTypography = Typography(
-    displaySmall = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.Bold, fontSize = 25.sp, lineHeight = 33.sp, letterSpacing = 0.sp),
-    headlineSmall = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 28.sp, letterSpacing = 0.sp),
-    titleLarge = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 26.sp, letterSpacing = 0.sp),
-    titleMedium = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 22.sp, letterSpacing = 0.sp),
-    titleSmall = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, lineHeight = 20.sp, letterSpacing = 0.sp),
-    bodyLarge = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 23.sp, letterSpacing = 0.sp),
-    bodyMedium = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.Normal, fontSize = 13.5.sp, lineHeight = 20.sp, letterSpacing = 0.sp),
-    bodySmall = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 18.sp, letterSpacing = 0.sp),
-    labelLarge = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, lineHeight = 18.sp, letterSpacing = 0.sp),
-    labelMedium = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.sp),
-    labelSmall = TextStyle(fontFamily = VazirmatnFamily, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 14.sp, letterSpacing = 0.sp)
+    displaySmall = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.Bold, fontSize = 25.sp, lineHeight = 33.sp, letterSpacing = 0.sp),
+    headlineSmall = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.SemiBold, fontSize = 20.sp, lineHeight = 28.sp, letterSpacing = 0.sp),
+    titleLarge = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 26.sp, letterSpacing = 0.sp),
+    titleMedium = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.Medium, fontSize = 15.sp, lineHeight = 22.sp, letterSpacing = 0.sp),
+    titleSmall = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, lineHeight = 20.sp, letterSpacing = 0.sp),
+    bodyLarge = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 23.sp, letterSpacing = 0.sp),
+    bodyMedium = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.Normal, fontSize = 13.5.sp, lineHeight = 20.sp, letterSpacing = 0.sp),
+    bodySmall = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 18.sp, letterSpacing = 0.sp),
+    labelLarge = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.SemiBold, fontSize = 13.5.sp, lineHeight = 18.sp, letterSpacing = 0.sp),
+    labelMedium = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.sp),
+    labelSmall = TextStyle(fontFamily = RamontSansFamily, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 14.sp, letterSpacing = 0.sp)
 )
 
 // Exact farsifyui.ir light palette: ivory canvas, crisp hairlines, monochrome CTA, ocean accent.

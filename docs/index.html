@@ -15,14 +15,18 @@
         document.documentElement.lang = 'en';
         document.documentElement.dir = 'ltr';
       }
+      var ds = localStorage.getItem('mailhub-dot-style');
+      if (ds === 'round' || ds === 'diamond' || ds === 'dash' || ds === 'square') {
+        document.documentElement.dataset.dotStyle = ds;
+      }
     } catch (_) {}
   </script>
   <title>MailHub — مدیریت یکپارچه ایمیل‌ها | راهنمای کامل و دانلود</title>
   <meta name="description" content="راهنمای کامل نصب، آموزش بخش‌به‌بخش و دانلود برنامه مدیریت یکپارچه ایمیل‌ها (MailHub) برای ویندوز، اندروید و افزونه‌های مرورگر. طراحی و توسعه توسط رامونت." />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
-  <link rel="preload" href="assets/fonts/vazirmatn-ar-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/fonts/vazirmatn-ar-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/RamontSansSquare-Auto-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/RamontSansSquare-Auto-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -36,7 +40,7 @@
         </span>
         <span class="brand-text">
           <strong data-i18n="brandName">مدیریت یکپارچه ایمیل‌ها</strong>
-          <small>MailHub v1.0.0</small>
+          <small lang="en">MailHub v1.0.0</small>
         </span>
       </a>
 
@@ -194,11 +198,36 @@
           </div>
           <div class="feat-item">
             <h3 data-i18n="f5Title">دوزبانه واقعی و دو تم روشن/تاریک</h3>
-            <p data-i18n="f5Body">پشتیبانی کامل از فارسی (راست‌به‌چپ) و انگلیسی (چپ‌به‌راست) با تغییر فوری جهت و فونت خوانای وزیرمتن، در سه حالت روشن، تاریک و سیستم.</p>
+            <p data-i18n="f5Body">پشتیبانی کامل از فارسی (راست‌به‌چپ) و انگلیسی (چپ‌به‌راست) با تغییر فوری جهت و فونت اختصاصی Ramont Sans v2.0، در سه حالت روشن، تاریک و سیستم.</p>
           </div>
           <div class="feat-item">
             <h3 data-i18n="f6Title">حریم خصوصی و امنیت</h3>
             <p data-i18n="f6Body">برنامه ویندوز هیچ کوکی‌ای از مرورگر استخراج نمی‌کند و اطلاعات شما روی هیچ سرور شخص ثالثی ذخیره نمی‌شود؛ رمزهای اندروید هم با AES-256-GCM رمزنگاری می‌شوند.</p>
+          </div>
+        </div>
+
+        <div id="typeface" class="typeface-showcase" aria-labelledby="typeface-heading">
+          <div class="typeface-head">
+            <div>
+              <h3 id="typeface-heading" data-i18n="fontTitle">تایپوگرافی اختصاصی Ramont Sans v2.0</h3>
+              <p data-i18n="fontSub">کل وب‌سایت، برنامه ویندوز، افزونه مرورگر و اپلیکیشن اندروید با فونت Ramont Sans v2.0 (اعداد خودکار فارسی/انگلیسی) اجرا می‌شوند.</p>
+            </div>
+            <div class="dot-style-bar" role="group" aria-label="Ramont Sans dot style switcher">
+              <button type="button" class="dot-pill" data-set-dot="square" aria-pressed="true" data-i18n="dotSquare">مربعی</button>
+              <button type="button" class="dot-pill" data-set-dot="round" aria-pressed="false" data-i18n="dotRound">گرد</button>
+              <button type="button" class="dot-pill" data-set-dot="diamond" aria-pressed="false" data-i18n="dotDiamond">لوزی</button>
+              <button type="button" class="dot-pill" data-set-dot="dash" aria-pressed="false" data-i18n="dotDash">خطی</button>
+            </div>
+          </div>
+          <div class="typeface-specimen">
+            <span class="ramont-monogram" aria-hidden="true">&#xE000;</span>
+            <div class="specimen-lines">
+              <p class="specimen-display" data-i18n="fontSpecimen">مدیریت یکپارچه ایمیل‌ها — سریع، دقیق و خوانا</p>
+              <div class="specimen-digits">
+                <span lang="fa" class="digit-chip">فارسی: 0123456789</span>
+                <span lang="en" dir="ltr" class="digit-chip">English: 0123456789</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -331,7 +360,7 @@
         <!-- Panel 3: Android App -->
         <div role="tabpanel" id="tour-panel-android" aria-labelledby="tour-tab-android" hidden="until-found" class="tab-panel">
           <p class="preview-note" data-i18n="androidPreviewNote">
-            توجه: تصاویر زیر پیش‌نمایش دقیق رابط کاربری Material Design 3 پیاده‌سازی‌شده در کد اندروید MailHub با فونت وزیرمتن هستند.
+            توجه: تصاویر زیر پیش‌نمایش دقیق رابط کاربری Material Design 3 پیاده‌سازی‌شده در کد اندروید MailHub با فونت Ramont Sans v2.0 هستند.
           </p>
           <div class="gallery-grid">
             <figure class="shot-card">
@@ -507,7 +536,10 @@
         </span>
         <div class="signature-copy">
           <span class="signature-label" data-i18n="sigLabel">طراح و توسعه دهنده</span>
-          <strong class="signature-brand" data-i18n="sigBrand">رامونت</strong>
+          <strong class="signature-brand">
+            <span class="ramont-monogram-sm" aria-hidden="true">&#xE000;</span>
+            <span data-i18n="sigBrand">رامونت</span>
+          </strong>
           <p class="signature-sub" data-i18n="sigSub">MailHub — مدیریت یکپارچه ایمیل‌ها · نسخه ۱.۰.۰</p>
         </div>
       </div>

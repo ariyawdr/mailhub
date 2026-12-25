@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@fontsource/material-symbols-rounded": "^5.3.13",
-    "@fontsource/vazirmatn": "^5.3.1",
     "@gmail-pulse/protocol": "workspace:*",
     "@tauri-apps/api": "^2.4.0",
     "react": "^19.0.0",

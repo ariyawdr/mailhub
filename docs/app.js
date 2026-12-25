@@ -45,10 +45,18 @@
       'Get notified with your chosen chime for every incoming message, or snooze alerts for 30m, 1h, or until tomorrow morning.',
     f5Title: 'Bilingual RTL/LTR & light/dark themes',
     f5Body:
-      'Switch instantly between Persian (RTL) and English (LTR) with crisp Vazirmatn typography and System, Light, or Dark themes.',
+      'Switch instantly between Persian (RTL) and English (LTR) with custom Ramont Sans v2.0 typography and System, Light, or Dark themes.',
     f6Title: 'Privacy-first architecture',
     f6Body:
       'Desktop never reads or decrypts browser cookies, no third-party server stores your mail, and Android encrypts credentials with AES-256-GCM.',
+    fontTitle: 'Custom Ramont Sans v2.0 Typography',
+    fontSub:
+      'The website, Windows app, browser extensions, and Android app all run on Ramont Sans v2.0 with automatic Persian/English digits.',
+    dotSquare: 'Square',
+    dotRound: 'Round',
+    dotDiamond: 'Diamond',
+    dotDash: 'Dash',
+    fontSpecimen: 'MailHub — Unified, crisp, and effortless email',
     tourTitle: 'Visual Tour of Every Section',
     tourSubtitle: 'Click any screenshot to enlarge and inspect the details.',
     tourTabMain: 'Windows — Main Popup',
@@ -84,7 +92,7 @@
     st4Desc:
       'Launch automatically with Windows, minimize to tray on close, change language (FA/EN), switch Light/Dark/System themes, and toggle Windows 11 Mica translucency.',
     androidPreviewNote:
-      'Note: These screens show an accurate preview of the Material Design 3 Android UI implemented in MailHub Android with Vazirmatn typography.',
+      'Note: These screens show an accurate preview of the Material Design 3 Android UI implemented in MailHub Android with Ramont Sans v2.0 typography.',
     a1Title: 'Easy Gmail & Work Mail Connect',
     a1Desc:
       'Choose between Google App Password (no Google Cloud setup needed) or official Gmail OAuth 2.0 with 1-tap copy for package name and SHA-1.',
@@ -308,6 +316,23 @@
       } catch (_) {}
     });
   });
+
+  // Live Ramont Sans v2.0 dot-style switcher (lazy-loads Round / Diamond / Dash woff2 on demand)
+  const dotButtons = Array.from(document.querySelectorAll('[data-set-dot]'));
+  function applyDotStyle(style) {
+    const valid = style === 'round' || style === 'diamond' || style === 'dash' ? style : 'square';
+    document.documentElement.dataset.dotStyle = valid;
+    dotButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.setDot === valid));
+    });
+    try {
+      localStorage.setItem('mailhub-dot-style', valid);
+    } catch (_) {}
+  }
+  dotButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyDotStyle(btn.dataset.setDot));
+  });
+  applyDotStyle(document.documentElement.dataset.dotStyle || 'square');
 
   // Apply initial persisted language cleanly
   if (currentLang === 'en') {

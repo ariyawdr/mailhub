@@ -35,9 +35,6 @@ importers:
       '@fontsource/material-symbols-rounded':
         specifier: ^5.3.13
         version: 5.3.13
-      '@fontsource/vazirmatn':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@gmail-pulse/protocol':
         specifier: workspace:*
         version: link:../packages/protocol
@@ -487,9 +484,6 @@ packages:
 
   '@fontsource/material-symbols-rounded@5.3.13':
     resolution: {integrity: sha512-WxxcMeL2HRLkDk5tp3GUwefDNCSvyVfbgf7qx1dMzCqxSOLV7TUozj03d/YIbYVOkjP+1kTLsNz8+pii26ELyA==}
-
-  '@fontsource/vazirmatn@5.3.1':
-    resolution: {integrity: sha512-FLDgsKsNRbybRT36LLUfHra3EOWqMM5ZFhnjEdZSmWmXtGq6k/ZtHqUhxQHu2ZajjSiQK9x/XGmtmk45dDkHqA==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1620,8 +1614,6 @@ snapshots:
     optional: true
 
   '@fontsource/material-symbols-rounded@5.3.13': {}
-
-  '@fontsource/vazirmatn@5.3.1': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

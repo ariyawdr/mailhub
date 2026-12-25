@@ -1,62 +1,87 @@
+/* Ramont Sans v2.0 — Square default (weights 400-800) + lazy Round/Diamond/Dash styles (SIL OFL 1.1) */
 @font-face {
-  font-family: "Vazirmatn";
+  font-family: "Ramont Sans Square";
   font-weight: 400;
+  font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/vazirmatn-ar-400.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC;
+  src: url("assets/fonts/RamontSansSquare-Auto-Regular.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Vazirmatn";
+  font-family: "Ramont Sans Square";
   font-weight: 500;
+  font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/vazirmatn-ar-500.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC;
+  src: url("assets/fonts/RamontSansSquare-Auto-Medium.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Vazirmatn";
+  font-family: "Ramont Sans Square";
   font-weight: 600;
+  font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/vazirmatn-ar-600.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC;
+  src: url("assets/fonts/RamontSansSquare-Auto-SemiBold.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Vazirmatn";
+  font-family: "Ramont Sans Square";
   font-weight: 700;
+  font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/vazirmatn-ar-700.woff2") format("woff2");
-  unicode-range: U+0600-06FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE80-FEFC;
+  src: url("assets/fonts/RamontSansSquare-Auto-Bold.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Vazirmatn";
+  font-family: "Ramont Sans Square";
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/RamontSansSquare-Auto-ExtraBold.woff2") format("woff2");
+}
+
+/* Alternate dot styles (browser fetches only when activated via the live switcher) */
+@font-face {
+  font-family: "Ramont Sans Round";
   font-weight: 400;
+  font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/vazirmatn-lat-400.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+  src: url("assets/fonts/RamontSansRound-Auto-Regular.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Vazirmatn";
-  font-weight: 500;
-  font-display: swap;
-  src: url("assets/fonts/vazirmatn-lat-500.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
-}
-@font-face {
-  font-family: "Vazirmatn";
-  font-weight: 600;
-  font-display: swap;
-  src: url("assets/fonts/vazirmatn-lat-600.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
-}
-@font-face {
-  font-family: "Vazirmatn";
+  font-family: "Ramont Sans Round";
   font-weight: 700;
+  font-style: normal;
   font-display: swap;
-  src: url("assets/fonts/vazirmatn-lat-700.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+  src: url("assets/fonts/RamontSansRound-Auto-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ramont Sans Diamond";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/RamontSansDiamond-Auto-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ramont Sans Diamond";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/RamontSansDiamond-Auto-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ramont Sans Dash";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/RamontSansDash-Auto-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Ramont Sans Dash";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("assets/fonts/RamontSansDash-Auto-Bold.woff2") format("woff2");
 }
 
 :root {
   color-scheme: light dark;
+  --font-active: "Ramont Sans Square", system-ui, -apple-system, sans-serif;
   --bg: light-dark(#fafafa, #050505);
   --bg-muted: light-dark(#f2f2f2, #0b0b0b);
   --surface: light-dark(#ffffff, #161616);
@@ -80,8 +105,21 @@
   --radius: 14px;
 }
 
+:root[data-dot-style="round"] { --font-active: "Ramont Sans Round", "Ramont Sans Square", system-ui, sans-serif; }
+:root[data-dot-style="diamond"] { --font-active: "Ramont Sans Diamond", "Ramont Sans Square", system-ui, sans-serif; }
+:root[data-dot-style="dash"] { --font-active: "Ramont Sans Dash", "Ramont Sans Square", system-ui, sans-serif; }
+
 :root[dir="rtl"] * {
   letter-spacing: 0 !important;
+}
+
+[dir="ltr"],
+[lang="en"],
+code,
+.dl-size,
+.copy-code,
+.brand-text small {
+  font-feature-settings: "locl" 0;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -122,7 +160,7 @@
 
 html {
   scroll-behavior: smooth;
-  font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-active);
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -130,6 +168,7 @@ html {
 
 body {
   margin: 0;
+  font-family: var(--font-active);
   background: var(--bg);
   color: var(--text);
   overflow-x: clip;
@@ -841,6 +880,126 @@ a:hover {
   gap: 18px;
   font-size: 0.9rem;
   font-weight: 500;
+}
+
+/* Ramont Sans v2.0 Typeface Showcase */
+.typeface-showcase {
+  margin-top: 38px;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.typeface-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.typeface-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+.typeface-head p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 58ch;
+}
+.dot-style-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+}
+.dot-pill {
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.dot-pill:hover {
+  color: var(--text);
+}
+.dot-pill[aria-pressed="true"] {
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+}
+.typeface-specimen {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+}
+.ramont-monogram {
+  font-family: var(--font-active);
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--text);
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.ramont-monogram-sm {
+  font-family: var(--font-active);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.signature-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.specimen-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.specimen-display {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.48rem);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+.specimen-digits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.digit-chip {
+  font-size: 0.84rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
 }
 
 /* Lightbox Dialog */

@@ -131,7 +131,7 @@ function buildInitialSnapshot(): MailboxSyncPayload {
       'Daniel Park',
       'daniel@acme.io',
       'Re: Q1 desktop tray launch checklist',
-      'Looks great! Multi-monitor DPI clamping and offline Vazirmatn fonts worked smoothly.',
+      'Looks great! Multi-monitor DPI clamping and offline Ramont Sans fonts worked smoothly.',
       26,
       'Hey Mina,\n\nJust tested the latest build on my secondary 4K monitor — offline fonts, Google Material icons, and taskbar clamping all work cleanly.\n\nLet’s ship the beta MSI installer on Friday.',
     ),

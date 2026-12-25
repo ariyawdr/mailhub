@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+/* Ramont Sans v2.0 (Square dot style, Auto OpenType locl FAR digits, SIL OFL 1.1) */
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/RamontSansSquare-Auto-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/RamontSansSquare-Auto-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/RamontSansSquare-Auto-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Ramont Sans Auto';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/RamontSansSquare-Auto-Bold.woff2') format('woff2');
+}
+
 @property --fade-start {
   syntax: "<length>";
   inherits: false;
@@ -61,20 +91,28 @@
   --gp-scrollbar-track: transparent;
 
   accent-color: var(--gp-accent);
-  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  font-family: 'Ramont Sans Auto', system-ui, -apple-system, sans-serif;
 }
 
 :root[lang='en'] {
-  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  font-family: 'Ramont Sans Auto', system-ui, -apple-system, sans-serif;
 }
 
 :root[lang='fa'] {
-  font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+  font-family: 'Ramont Sans Auto', system-ui, -apple-system, sans-serif;
 }
 
 /* Farsify Persian typography rule: never apply positive letter-spacing to connected Persian script */
 :root[lang='fa'] * {
   letter-spacing: 0 !important;
+}
+
+/* Keep Latin digits (u/0, OTP codes, URLs, ports) in explicitly LTR/code/English spans */
+[dir='ltr'],
+[lang='en'],
+code,
+pre {
+  font-feature-settings: "locl" 0;
 }
 
 /* Locally bundled Google Material Symbols Rounded */
