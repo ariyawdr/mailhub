@@ -5,6 +5,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,7 +52,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -71,7 +76,8 @@ fun ConnectScreen(
     onCycleTheme: () -> Unit,
     onConnectImap: (String, String, String, String, Int, String, Int) -> Unit,
     onStartOAuth: (String, Context) -> Unit,
-    onCopyText: (String) -> Unit
+    onCopyText: (String) -> Unit,
+    onDismissOnboarding: () -> Unit = {}
 ) {
     val s = state.strings
     val context = LocalContext.current
@@ -117,11 +123,12 @@ fun ConnectScreen(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     TextButton(onClick = onToggleLanguage) {
-                        MatIcon(R.drawable.ic_language, size = 18.dp, tint = MaterialTheme.colorScheme.primary)
+                        MatIcon(R.drawable.ic_language, size = 18.dp, tint = MaterialTheme.colorScheme.secondary)
                         Spacer(Modifier.width(6.dp))
                         Text(
                             if (state.language == AppLanguage.FA) "EN" else "فارسی",
-                            style = MaterialTheme.typography.labelLarge
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                     IconButton(onClick = onCycleTheme) {
@@ -129,29 +136,94 @@ fun ConnectScreen(
                             ThemeMode.DARK -> R.drawable.ic_light_mode
                             else -> R.drawable.ic_dark_mode
                         }
-                        MatIcon(iconRes, contentDescription = s.themeLabel, tint = MaterialTheme.colorScheme.primary)
+                        MatIcon(iconRes, contentDescription = s.themeLabel, tint = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             }
 
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(10.dp))
 
-            // Brand mark & header
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(MaterialTheme.colorScheme.primary),
-                contentAlignment = Alignment.Center
+            // Brand mark (Model 3 luminous white tile) & header
+            Surface(
+                modifier = Modifier.size(62.dp),
+                shape = RoundedCornerShape(16.dp),
+                color = Color.White,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                shadowElevation = 2.dp
             ) {
-                MatIcon(R.drawable.ic_mail, tint = MaterialTheme.colorScheme.onPrimary, size = 30.dp)
+                Image(
+                    painter = painterResource(id = R.drawable.ic_launcher_fg),
+                    contentDescription = s.appName,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
             }
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(14.dp))
             Text(s.appName, style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.onBackground)
             Spacer(Modifier.height(6.dp))
             Text(s.connectSubtitle, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 
-            Spacer(Modifier.height(24.dp))
+            // First-run 3-step onboarding card (Farsify stepper aesthetic)
+            if (!state.onboardingDone) {
+                Spacer(Modifier.height(18.dp))
+                Surface(
+                    shape = RoundedCornerShape(14.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(s.onboardingTitle, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                                Text(s.onboardingSub, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                            TextButton(onClick = onDismissOnboarding) {
+                                Text(s.onboardingDismiss, color = MaterialTheme.colorScheme.secondary)
+                            }
+                        }
+                        listOf(
+                            "1" to s.onboardingStep1,
+                            "2" to s.onboardingStep2,
+                            "3" to s.onboardingStep3
+                        ).forEach { (num, text) ->
+                            Row(
+                                verticalAlignment = Alignment.Top,
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .size(22.dp)
+                                        .clip(CircleShape)
+                                        .background(MaterialTheme.colorScheme.primary),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(
+                                        num,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onPrimary
+                                    )
+                                }
+                                Text(
+                                    text,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            Spacer(Modifier.height(20.dp))
 
             // Segmented Auth Mode selector
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {

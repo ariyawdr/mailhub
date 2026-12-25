@@ -46,7 +46,7 @@ export function EmailList({
   return (
     <ul className="m-0 list-none divide-y divide-[var(--gp-border)] p-0">
       {messages.map((msg) => {
-        const badgeColor = accountColors[msg.accountEmail.toLowerCase()] ?? '#2563EB';
+        const badgeColor = accountColors[msg.accountEmail.toLowerCase()] ?? '#1E5F7A';
         const primaryLink = msg.actionLinks?.[0];
         const isInfoMail = msg.accountEmail.toLowerCase().startsWith('info@');
 

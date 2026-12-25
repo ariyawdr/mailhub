@@ -311,7 +311,7 @@ export function EmailPreview({
                   type="button"
                   disabled={!replyText.trim() || sending}
                   onClick={() => void handleSendReply()}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--gp-accent-solid)] px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-[var(--gp-accent-hover)] disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--gp-accent-solid)] px-3 py-1.5 text-[11px] font-semibold text-[var(--gp-accent-on)] hover:bg-[var(--gp-accent-hover)] disabled:opacity-50 cursor-pointer"
                 >
                   <MaterialIcon name="send" size={14} flipInRtl />
                   <span>{t(lang, 'sendReply')}</span>
@@ -335,7 +335,7 @@ export function EmailPreview({
         <button
           type="button"
           onClick={() => onAction('open_thread', message)}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--gp-accent-solid)] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[var(--gp-accent-hover)] cursor-pointer"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--gp-accent-solid)] px-3 py-2 text-xs font-semibold text-[var(--gp-accent-on)] shadow-sm transition hover:bg-[var(--gp-accent-hover)] cursor-pointer"
         >
           <MaterialIcon name="open_in_new" size={16} />
           <span>{t(lang, 'openInGmail')}</span>

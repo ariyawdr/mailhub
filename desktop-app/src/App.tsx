@@ -159,7 +159,7 @@ export function App() {
           }}
           className={`rounded-full px-3 py-1 text-xs font-medium cursor-pointer transition ${
             !pulse.isMinimized && view === 'popup'
-              ? 'bg-[var(--gp-accent-solid)] text-white'
+              ? 'bg-[var(--gp-accent-solid)] text-[var(--gp-accent-on)]'
               : 'text-[var(--gp-text-secondary)] hover:bg-[var(--gp-surface-hover)]'
           }`}
         >
@@ -173,7 +173,7 @@ export function App() {
           }}
           className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium cursor-pointer transition ${
             !pulse.isMinimized && view === 'settings'
-              ? 'bg-[var(--gp-accent-solid)] text-white'
+              ? 'bg-[var(--gp-accent-solid)] text-[var(--gp-accent-on)]'
               : 'text-[var(--gp-text-secondary)] hover:bg-[var(--gp-surface-hover)]'
           }`}
         >
@@ -218,11 +218,11 @@ export function App() {
           <button
             type="button"
             onClick={() => pulse.setIsMinimized(false)}
-            className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[var(--gp-accent-solid)] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[var(--gp-accent-hover)] cursor-pointer"
+            className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-[var(--gp-accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--gp-accent-on)] shadow-sm hover:bg-[var(--gp-accent-hover)] cursor-pointer"
           >
             <MaterialIcon name="mail" size={16} filled />
             <span>{t(lang, 'restoreWindow')}</span>
-            <span className="gp-tabular rounded-full bg-white/25 px-1.5 py-0.5 text-[10.5px]">
+            <span className="gp-tabular rounded-full bg-current/15 px-1.5 py-0.5 text-[10.5px]">
               {formatLocalizedNumber(pulse.totalUnread, lang)}
             </span>
           </button>

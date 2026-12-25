@@ -1,11 +1,11 @@
-import '@fontsource/vazirmatn/400.css';
-import '@fontsource/vazirmatn/500.css';
-import '@fontsource/vazirmatn/600.css';
-import '@fontsource/vazirmatn/700.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
+import '@fontsource/vazirmatn/arabic-400.css';
+import '@fontsource/vazirmatn/arabic-500.css';
+import '@fontsource/vazirmatn/arabic-600.css';
+import '@fontsource/vazirmatn/arabic-700.css';
+import '@fontsource/vazirmatn/latin-400.css';
+import '@fontsource/vazirmatn/latin-500.css';
+import '@fontsource/vazirmatn/latin-600.css';
+import '@fontsource/vazirmatn/latin-700.css';
 import '@fontsource/material-symbols-rounded/400.css';
 
 import { StrictMode } from 'react';

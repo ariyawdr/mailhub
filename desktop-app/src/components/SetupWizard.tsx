@@ -123,8 +123,19 @@ export function SetupWizard({
                 {connection.connected ? t(lang, 'connected') : t(lang, 'disconnected')}
               </span>
             </div>
-            <p className="mt-1 font-mono text-[11px] text-[var(--gp-text-secondary)]" dir="ltr">
-              {t(lang, 'setupStep3Body', { port: bridgePort })}
+            <p className="mt-1 text-[11px] leading-[1.7] text-[var(--gp-text-secondary)]">
+              {t(lang, 'setupStep3Body', { port: bridgePort })
+                .split(`ws://127.0.0.1:${bridgePort}/ws`)
+                .map((part, idx, arr) => (
+                  <span key={idx}>
+                    {part}
+                    {idx < arr.length - 1 && (
+                      <code dir="ltr" className="inline-block rounded bg-[var(--gp-surface-hover)] px-1 font-mono text-[10.5px] text-[var(--gp-text)]">
+                        {`ws://127.0.0.1:${bridgePort}/ws`}
+                      </code>
+                    )}
+                  </span>
+                ))}
             </p>
           </li>
         </ol>
@@ -133,7 +144,7 @@ export function SetupWizard({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-[var(--gp-accent-solid)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--gp-accent-hover)] cursor-pointer"
+            className="rounded-lg bg-[var(--gp-accent-solid)] px-4 py-2 text-xs font-semibold text-[var(--gp-accent-on)] hover:bg-[var(--gp-accent-hover)] cursor-pointer"
           >
             {t(lang, 'close')}
           </button>

@@ -59,6 +59,10 @@ class SecureStore(private val context: Context) {
         get() = prefs.getString("active_account_id", null)
         set(value) = prefs.edit().putString("active_account_id", value).apply()
 
+    var onboardingDone: Boolean
+        get() = prefs.getBoolean("onboarding_done_v1", false)
+        set(value) = prefs.edit().putBoolean("onboarding_done_v1", value).apply()
+
     fun savePendingOAuth(state: String, codeVerifier: String, clientId: String) {
         secrets.edit()
             .putString("oauth_pending_state", state)
@@ -92,7 +96,7 @@ class SecureStore(private val context: Context) {
                             email = o.getString("email"),
                             displayName = o.optString("displayName", o.getString("email")),
                             authMode = AuthMode.fromCode(o.optString("authMode")),
-                            colorHex = o.optLong("colorHex", 0xFF1A73E8L),
+                            colorHex = o.optLong("colorHex", 0xFF1E5F7AL),
                             clientId = o.optString("clientId"),
                             accessToken = o.optString("accessToken"),
                             refreshToken = o.optString("refreshToken"),

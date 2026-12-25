@@ -63,13 +63,13 @@ fun MatIcon(
 }
 
 private val avatarPalette = listOf(
-    Color(0xFF1A73E8),
-    Color(0xFF0F9D58),
-    Color(0xFFD93025),
-    Color(0xFFE37400),
-    Color(0xFF8430CE),
-    Color(0xFF00897B),
-    Color(0xFF5C6BC0)
+    Color(0xFF1E5F7A),
+    Color(0xFF0F7A53),
+    Color(0xFFB91C1C),
+    Color(0xFF9A5B08),
+    Color(0xFF6B4FA1),
+    Color(0xFF0E7490),
+    Color(0xFF475569)
 )
 
 @Composable

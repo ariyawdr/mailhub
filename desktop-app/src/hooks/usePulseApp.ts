@@ -291,7 +291,7 @@ export function usePulseApp() {
         enabled: pref?.enabled ?? true,
         account: {
           ...snap.account,
-          color: pref?.color ?? snap.account.color ?? '#2563EB',
+          color: pref?.color ?? snap.account.color ?? '#1E5F7A',
           label: pref?.label || snap.account.label,
         },
       };

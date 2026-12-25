@@ -50,7 +50,8 @@ data class MailHubUiState(
     val composeDraft: ComposeDraft? = null,
     val notice: String? = null,
     val error: String? = null,
-    val defaultOAuthClientId: String = ""
+    val defaultOAuthClientId: String = "",
+    val onboardingDone: Boolean = false
 ) {
     val activeAccount: AccountCredentials?
         get() = accounts.firstOrNull { it.id == activeAccountId } ?: accounts.firstOrNull()
@@ -70,7 +71,8 @@ class MailHubViewModel(application: Application) : AndroidViewModel(application)
             notificationsEnabled = store.notificationsEnabled,
             accounts = store.getAccounts(),
             activeAccountId = store.activeAccountId,
-            defaultOAuthClientId = store.defaultOAuthClientId
+            defaultOAuthClientId = store.defaultOAuthClientId,
+            onboardingDone = store.onboardingDone
         )
     )
     val state: StateFlow<MailHubUiState> = _state.asStateFlow()
@@ -99,6 +101,11 @@ class MailHubViewModel(application: Application) : AndroidViewModel(application)
         store.notificationsEnabled = enabled
         MailSyncWorker.schedule(getApplication(), enabled)
         _state.update { it.copy(notificationsEnabled = enabled) }
+    }
+
+    fun dismissOnboarding() {
+        store.onboardingDone = true
+        _state.update { it.copy(onboardingDone = true) }
     }
 
     fun showNotice(message: String) {

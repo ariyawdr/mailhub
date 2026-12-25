@@ -9,11 +9,11 @@ import java.util.UUID
 class MailRepository(private val store: SecureStore) {
 
     private val accountColors = listOf(
-        0xFF1A73E8L, // Google Blue
-        0xFF0F9D58L, // Emerald
-        0xFFE37400L, // Amber
-        0xFF9334E6L, // Purple
-        0xFFD93025L  // Crimson
+        0xFF1E5F7AL, // Ocean Slate
+        0xFF0F7A53L, // Emerald
+        0xFF9A5B08L, // Amber
+        0xFF6B4FA1L, // Plum
+        0xFFB91C1CL  // Crimson
     )
 
     private fun pickColor(): Long {

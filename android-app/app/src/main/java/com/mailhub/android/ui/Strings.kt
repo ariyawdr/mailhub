@@ -93,7 +93,13 @@ data class AppStrings(
     val hoursAgo: String,
     val daysAgo: String,
     val fromLabel: String,
-    val errorPrefix: String
+    val errorPrefix: String,
+    val onboardingTitle: String,
+    val onboardingSub: String,
+    val onboardingStep1: String,
+    val onboardingStep2: String,
+    val onboardingStep3: String,
+    val onboardingDismiss: String
 )
 
 private val FaStrings = AppStrings(
@@ -187,7 +193,13 @@ private val FaStrings = AppStrings(
     hoursAgo = "ساعت پیش",
     daysAgo = "روز پیش",
     fromLabel = "از",
-    errorPrefix = "خطا"
+    errorPrefix = "خطا",
+    onboardingTitle = "شروع سریع در ۳ مرحله",
+    onboardingSub = "بدون نیاز به تنظیمات پیچیده",
+    onboardingStep1 = "برای جیمیل، تایید دومرحله‌ای را روشن کرده و یک رمز برنامه ۱۶ کاراکتری بسازید (یا ایمیل کاری IMAP وارد کنید).",
+    onboardingStep2 = "آدرس ایمیل و رمز برنامه را در فرم پایین وارد کرده و دکمه «اتصال به صندوق» را بزنید.",
+    onboardingStep3 = "اجازه نمایش اعلان‌ها را تایید کنید تا ایمیل‌ها و کدهای ورود بلافاصله نمایش داده شوند.",
+    onboardingDismiss = "متوجه شدم"
 )
 
 private val EnStrings = AppStrings(
@@ -281,7 +293,13 @@ private val EnStrings = AppStrings(
     hoursAgo = "h ago",
     daysAgo = "d ago",
     fromLabel = "From",
-    errorPrefix = "Error"
+    errorPrefix = "Error",
+    onboardingTitle = "Quick 3-step setup",
+    onboardingSub = "Ready in under a minute",
+    onboardingStep1 = "For Gmail, enable 2-Step Verification and generate a 16-character App Password (or enter a work IMAP email).",
+    onboardingStep2 = "Enter your email and password below, then tap Connect mailbox.",
+    onboardingStep3 = "Allow notifications so new emails and OTP codes appear right away.",
+    onboardingDismiss = "Got it"
 )
 
 fun stringsFor(language: AppLanguage): AppStrings =

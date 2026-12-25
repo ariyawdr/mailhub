@@ -32,7 +32,7 @@ export function EmptyState({ mode, lang, onOpenSetup }: EmptyStateProps) {
         <button
           type="button"
           onClick={onOpenSetup}
-          className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--gp-accent-solid)] px-3.5 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-[var(--gp-accent-hover)] cursor-pointer"
+          className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--gp-accent-solid)] px-3.5 py-2 text-xs font-medium text-[var(--gp-accent-on)] shadow-sm transition hover:bg-[var(--gp-accent-hover)] cursor-pointer"
         >
           <MaterialIcon name="link" size={16} />
           <span>{t(lang, 'openSetupWizard')}</span>

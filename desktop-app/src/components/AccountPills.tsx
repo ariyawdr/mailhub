@@ -119,7 +119,7 @@ export function AccountPills({
             ) : (
               <span
                 className="inline-block h-2 w-2 shrink-0 rounded-full"
-                style={{ backgroundColor: account.color ?? '#2563EB' }}
+                style={{ backgroundColor: account.color ?? '#1E5F7A' }}
                 aria-hidden="true"
               />
             )}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="color-scheme" content="light dark">
@@ -9,68 +9,98 @@
 <body>
   <header class="header">
     <div class="brand">
-      <img src="../icons/icon-32.png" alt="" width="24" height="24" class="brand-icon">
+      <img src="../icons/icon-48.png" alt="MailHub" width="30" height="30" class="brand-icon">
       <div>
-        <h1 class="brand-title">MailHub</h1>
-        <p class="brand-sub" id="browser-label">Browser Companion</p>
+        <h1 class="brand-title" id="brand-title">مدیریت یکپارچه ایمیل‌ها</h1>
+        <p class="brand-sub" id="browser-label">افزونه همگام‌ساز مرورگر</p>
       </div>
     </div>
-    <span class="status-pill" id="status-pill" data-state="disconnected">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span id="status-text">Offline</span>
-    </span>
+    <div class="header-actions">
+      <button type="button" class="lang-btn" id="lang-btn" aria-label="Switch language">EN</button>
+      <span class="status-pill" id="status-pill" data-state="disconnected">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">آفلاین</span>
+      </span>
+    </div>
   </header>
 
   <main class="main">
+    <section class="onboarding-card" id="onboarding-card" aria-labelledby="onboarding-title" hidden>
+      <div class="onboarding-head">
+        <div>
+          <h2 id="onboarding-title">راه‌اندازی سریع در ۳ مرحله</h2>
+          <p class="onboarding-sub" id="onboarding-sub">برای اتصال خودکار به برنامه ویندوز</p>
+        </div>
+        <button type="button" class="btn-ghost" id="onboarding-dismiss">متوجه شدم</button>
+      </div>
+      <ol class="stepper" id="onboarding-steps">
+        <li class="step-item" data-step="1">
+          <span class="step-dot" aria-hidden="true">1</span>
+          <span class="step-text" id="step-1-text">در همین مرورگر وارد حساب‌های جیمیل یا ایمیل کاری خود شوید.</span>
+        </li>
+        <li class="step-item" data-step="2">
+          <span class="step-dot" aria-hidden="true">2</span>
+          <span class="step-text" id="step-2-text">برنامه MailHub ویندوز را باز کنید و از بخش «راهنمای اتصال»، توکن جفت‌سازی را کپی کنید.</span>
+        </li>
+        <li class="step-item" data-step="3">
+          <span class="step-dot" aria-hidden="true">3</span>
+          <span class="step-text" id="step-3-text">توکن را در کادر پایین وارد کرده و دکمه «ذخیره و اتصال» را بزنید.</span>
+        </li>
+      </ol>
+    </section>
+
     <section class="card" aria-labelledby="accounts-heading">
       <div class="card-head">
-        <h2 id="accounts-heading">Detected Accounts</h2>
+        <h2 id="accounts-heading">حساب‌های شناسایی‌شده</h2>
         <button type="button" class="btn-ghost" id="sync-btn" aria-label="Refresh detected Gmail accounts">
-          Sync now
+          بروزرسانی
         </button>
       </div>
       <div id="accounts-list" class="accounts-list">
-        <p class="muted">No signed-in Gmail sessions detected yet.</p>
+        <p class="muted" id="accounts-empty">هنوز هیچ نشست فعال جیمیل شناسایی نشده است.</p>
       </div>
-      <p class="meta-line" id="last-sync">Last sync: —</p>
+      <p class="meta-line" id="last-sync">آخرین همگام‌سازی: —</p>
     </section>
 
     <section class="card" aria-labelledby="bridge-heading">
-      <h2 id="bridge-heading">Desktop Bridge Pairing</h2>
+      <div class="card-head">
+        <h2 id="bridge-heading">اتصال به برنامه ویندوز</h2>
+        <button type="button" class="btn-ghost" id="show-guide-btn">راهنما</button>
+      </div>
       <form id="pairing-form" class="form">
         <div class="field-row">
           <div class="field">
-            <label for="bridge-port">Local Port</label>
-            <input id="bridge-port" type="number" min="1024" max="65535" value="48921" required>
+            <label for="bridge-port" id="port-label">پورت محلی</label>
+            <input id="bridge-port" type="number" min="1024" max="65535" value="48921" dir="ltr" required>
           </div>
           <div class="field">
-            <label for="poll-interval">Poll (sec)</label>
-            <input id="poll-interval" type="number" min="30" max="600" value="30" required>
+            <label for="poll-interval" id="interval-label">بازه بررسی (ثانیه)</label>
+            <input id="poll-interval" type="number" min="30" max="600" value="30" dir="ltr" required>
           </div>
         </div>
 
         <div class="field">
-          <label for="default-label">Default Feed Label</label>
-          <input id="default-label" type="text" value="inbox" placeholder="inbox, important, unread">
+          <label for="default-label" id="default-label-caption">برچسب پیش‌فرض</label>
+          <input id="default-label" type="text" value="inbox" dir="ltr" placeholder="inbox, important, unread">
         </div>
 
         <div class="field">
-          <label for="pairing-token">Pairing Token</label>
-          <input id="pairing-token" type="password" autocomplete="off" placeholder="Paste token from MailHub Desktop">
+          <label for="pairing-token" id="token-label">توکن جفت‌سازی</label>
+          <input id="pairing-token" type="password" dir="ltr" autocomplete="off" placeholder="توکن برنامه دسکتاپ را اینجا قرار دهید">
         </div>
 
         <p class="error-box" id="error-box" role="alert" hidden></p>
 
         <div class="actions">
-          <button type="submit" class="btn-primary" id="connect-btn">Save &amp; Connect</button>
-          <button type="button" class="btn-secondary" id="disconnect-btn">Disconnect</button>
+          <button type="submit" class="btn-primary" id="connect-btn">ذخیره و اتصال</button>
+          <button type="button" class="btn-secondary" id="disconnect-btn">قطع اتصال</button>
         </div>
       </form>
     </section>
   </main>
 
   <footer class="footer">
-    <span>Scoped to <code>mail.google.com</code> · Localhost only</span>
+    <span id="footer-note">دسترسی محدود به <code>mail.google.com</code> · ارتباط فقط روی <code>127.0.0.1</code></span>
   </footer>
 
   <script type="module" src="popup.js"></script>

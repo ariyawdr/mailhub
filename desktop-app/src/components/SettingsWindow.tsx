@@ -502,7 +502,7 @@ export function SettingsWindow({
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--gp-accent-solid)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--gp-accent-hover)] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--gp-accent-solid)] px-3.5 py-1.5 text-xs font-semibold text-[var(--gp-accent-on)] hover:bg-[var(--gp-accent-hover)] cursor-pointer"
                 >
                   <MaterialIcon name="add" size={16} />
                   <span>{t(lang, 'workAddButton')}</span>
@@ -571,7 +571,7 @@ export function SettingsWindow({
                         <div className="flex items-center gap-2.5 min-w-0">
                           <span
                             className="h-3 w-3 shrink-0 rounded-full"
-                            style={{ backgroundColor: account.color ?? '#2563EB' }}
+                            style={{ backgroundColor: account.color ?? '#1E5F7A' }}
                             aria-hidden="true"
                           />
                           <div className="min-w-0">

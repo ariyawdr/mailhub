@@ -57,7 +57,7 @@ export async function updateBadge(totalUnread: number, connected: boolean): Prom
   }
   const text = totalUnread > 99 ? '99+' : totalUnread > 0 ? String(totalUnread) : '';
   await api.action.setBadgeText({ text });
-  await api.action.setBadgeBackgroundColor({ color: '#2563EB' });
+  await api.action.setBadgeBackgroundColor({ color: '#1E5F7A' });
 }
 
 export async function syncMailboxesNow(

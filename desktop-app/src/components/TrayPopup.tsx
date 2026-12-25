@@ -13,6 +13,7 @@ import { DndMenu } from './DndMenu';
 import { EmailList } from './EmailList';
 import { EmailPreview } from './EmailPreview';
 import { EmptyState } from './EmptyState';
+import { FirstRunStepper, type StepItem } from './farsify/FarsifyStepper';
 import { MaterialIcon } from './MaterialIcon';
 
 interface TrayPopupProps {
@@ -34,6 +35,8 @@ interface TrayPopupProps {
   onPopOut: () => void;
   onOpenSetup: () => void;
 }
+
+const ONBOARDING_KEY = 'mailhub-desktop-onboarding-v1';
 
 export function TrayPopup({
   accounts,
@@ -57,11 +60,75 @@ export function TrayPopup({
   const [selectedAccount, setSelectedAccount] = useState<string>('__all__');
   const [previewMsgId, setPreviewMsgId] = useState<string | null>(null);
   const [query, setQuery] = useState('');
+  const [showOnboarding, setShowOnboarding] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(ONBOARDING_KEY) !== 'done';
+    } catch {
+      return true;
+    }
+  });
+
+  const dismissOnboarding = () => {
+    setShowOnboarding(false);
+    try {
+      window.localStorage.setItem(ONBOARDING_KEY, 'done');
+    } catch {
+      // Ignore storage errors.
+    }
+  };
+
+  const onboardingSteps: StepItem[] = useMemo(
+    () =>
+      lang === 'fa'
+        ? [
+            {
+              title: '۱. افزونه مرورگر را نصب کنید',
+              description:
+                'برای شناسایی خودکار حساب‌های جیمیل باز در Chrome، Edge، Brave یا Firefox، افزونه همراه MailHub را از بخش راهنما بارگذاری کنید.',
+              actionLabel: 'باز کردن راهنمای اتصال',
+              onAction: onOpenSetup,
+            },
+            {
+              title: '۲. توکن جفت‌سازی را بچسبانید',
+              description:
+                'از تنظیمات ← مرورگر و جفت‌سازی، توکن محلی را کپی کنید و داخل پاپ‌آپ افزونه مرورگر بزنید تا اتصال برقرار شود.',
+              actionLabel: 'باز کردن تنظیمات',
+              onAction: onOpenSettings,
+            },
+            {
+              title: '۳. آماده استفاده و دریافت اعلان',
+              description:
+                'از اینجا کدهای ورود و لینک‌ها را با یک کلیک کپی کنید، سریع پاسخ دهید و حتی پس از بستن پنجره از سینی سیستم اعلان بگیرید.',
+            },
+          ]
+        : [
+            {
+              title: '1. Load the browser companion',
+              description:
+                'Open the Setup guide to load the lightweight MailHub extension in Chrome, Edge, Brave, or Firefox.',
+              actionLabel: 'Open setup guide',
+              onAction: onOpenSetup,
+            },
+            {
+              title: '2. Paste your pairing token',
+              description:
+                'Copy the local token from Settings → Browser & Pairing and paste it into the extension popup to link your accounts.',
+              actionLabel: 'Open settings',
+              onAction: onOpenSettings,
+            },
+            {
+              title: '3. Copy codes & stay notified',
+              description:
+                'Use 1-click OTP/link copy, reply inline, and close the window anytime to keep MailHub monitoring in the system tray.',
+            },
+          ],
+    [lang, onOpenSetup, onOpenSettings],
+  );
 
   const accountColors = useMemo(() => {
     const map: Record<string, string> = {};
     for (const snap of accounts) {
-      map[snap.account.email.toLowerCase()] = snap.account.color ?? '#2563EB';
+      map[snap.account.email.toLowerCase()] = snap.account.color ?? '#1E5F7A';
     }
     return map;
   }, [accounts]);
@@ -115,9 +182,11 @@ export function TrayPopup({
       {/* Top Window Header */}
       <header className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3" data-tauri-drag-region>
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--gp-accent-solid)] text-white shadow-sm">
-            <MaterialIcon name="mail" size={19} filled />
-          </div>
+          <img
+            src="/favicon.png"
+            alt={t(lang, 'appName')}
+            className="h-8 w-8 shrink-0 rounded-lg border border-[var(--gp-border)] bg-white object-cover"
+          />
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <h1 className="m-0 truncate text-sm font-semibold tracking-tight text-[var(--gp-text)]">
@@ -226,12 +295,24 @@ export function TrayPopup({
         </div>
       )}
 
+      {/* First-run step-by-step onboarding (Farsify Stepper pattern) */}
+      {!previewMsg && showOnboarding && (
+        <div className="pt-2">
+          <FirstRunStepper
+            steps={onboardingSteps}
+            lang={lang}
+            onFinish={dismissOnboarding}
+            onDismiss={dismissOnboarding}
+          />
+        </div>
+      )}
+
       {/* Main Content */}
       <main className="gp-scroller min-h-0 flex-1 overflow-y-auto">
         {previewMsg ? (
           <EmailPreview
             message={previewMsg}
-            badgeColor={accountColors[previewMsg.accountEmail.toLowerCase()] ?? '#2563EB'}
+            badgeColor={accountColors[previewMsg.accountEmail.toLowerCase()] ?? '#1E5F7A'}
             lang={lang}
             onBack={() => setPreviewMsgId(null)}
             onAction={handleAction}

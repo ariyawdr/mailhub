@@ -109,7 +109,8 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onConnectImap = viewModel::connectImap,
                                 onStartOAuth = viewModel::startOAuth,
-                                onCopyText = { viewModel.showNotice(state.strings.copied) }
+                                onCopyText = { viewModel.showNotice(state.strings.copied) },
+                                onDismissOnboarding = viewModel::dismissOnboarding
                             )
                         } else {
                             val activeDetail = state.selectedDetail

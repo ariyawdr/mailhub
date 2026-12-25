@@ -135,6 +135,9 @@
     ga4Title: 'Alternative: Gmail OAuth 2.0',
     ga4Body:
       'Switch to the Gmail OAuth 2.0 tab, copy Package Name and SHA-1 in one tap, create an Android OAuth client in Google Cloud Console (enable Gmail API & Custom URI scheme), then paste your Client ID.',
+    storeNoteTitle: 'About OS warnings & app store releases',
+    storeNoteBody:
+      'Windows SmartScreen or Android "unknown apps" prompts appear only because direct GitHub builds do not carry a paid commercial signing certificate — not because of malware. All source code is public on GitHub. Publishing via the Microsoft Store (auto-signed MSIX), Cafe Bazaar / Myket, and Chrome / Edge / Firefox stores removes these prompts completely.',
     faqTitle: 'Frequently Asked Questions',
     q1: 'Why is there only a .exe file for Windows instead of both .exe and .msi?',
     a1: 'Both installers shipped the exact same app. The .msi format is meant for enterprise IT bulk deployment, while .exe is smaller, installs per user without admin rights, and is simpler for everyday users.',

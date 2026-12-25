@@ -187,7 +187,7 @@ function buildInitialSnapshot(): MailboxSyncPayload {
           index: 0,
           unreadCount: workMsgs.length,
           label: 'inbox',
-          color: '#2563EB',
+          color: '#1E5F7A',
           source: 'browser_bridge',
           isWorkAccount: true,
           lastSyncedAt: isoAgo(1),
