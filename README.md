@@ -109,7 +109,7 @@ flowchart LR
 #### ۹. اتوماسیون بیلد ویندوز (`.github/workflows/build-windows.yml`)
 - اجرای خودکار روی `windows-latest` با نصب Node.js 22، pnpm 12.21.0 و Rust stable.
 - اجرای `build`، `typecheck`، تست‌های Vitest و تست‌های `cargo test` روی `pulse-core`.
-- تولید فایل‌های نصبی `.msi` و `.exe` با `tauri build`، بسته‌بندی افزونه‌های Chrome و Firefox در فایل‌های `.zip`، آپلود Artifact و انتشار خودکار GitHub Release (`v1.0.0`).
+- تولید فایل نصبی `.exe` (NSIS) با `tauri build`، بسته‌بندی افزونه‌های Chrome و Firefox در فایل‌های `.zip`، آپلود Artifact و انتشار خودکار GitHub Release (`v1.0.0`).
 
 #### ۱۰. اپلیکیشن اندروید (`android-app/`)
 - برنامه بومی اندروید ساخته‌شده با **Kotlin**، **Jetpack Compose** و **Material Design 3** (پشتیبانی از حالت روشن، تاریک و سیستم، زبان **فارسی RTL** و **English LTR** و تایپوگرافی استاندارد `Vazirmatn`).
@@ -151,7 +151,7 @@ Because modern browsers protect session cookies with App-Bound Encryption / DPAP
 | File | Description | Link |
 | :--- | :--- | :--- |
 | `MailHub_1.0.0_x64-setup.exe` | Windows Installer (easy per-user setup) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub_1.0.0_x64-setup.exe) |
-| `MailHub-Android-v1.0.0.apk` | Android App (Android 8.0+, ~2.04 MB) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
+| `MailHub-Android-v1.0.0.apk` | Android App (Android 8.0+, ~2.24 MB) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/MailHub-Android-v1.0.0.apk) |
 | `mailhub-extension-chrome-v1.0.0.zip` | Chrome / Edge / Brave Extension | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-chrome-v1.0.0.zip) |
 | `mailhub-extension-firefox-v1.0.0.zip` | Firefox Extension (v121+) | [Download](https://github.com/ariyawdr/mailhub/releases/download/v1.0.0/mailhub-extension-firefox-v1.0.0.zip) |
 
@@ -274,7 +274,7 @@ pnpm typecheck      # Run TypeScript checks across all packages
 pnpm test           # Run Vitest unit tests (extension & desktop)
 pnpm test:rust      # Run Rust tests in crates/pulse-core
 pnpm tauri:dev      # Launch Tauri desktop app in development mode
-pnpm tauri:build    # Produce Windows .msi and .exe installers
+pnpm tauri:build    # Produce Windows .exe (NSIS) installer
 pnpm icons          # Regenerate PNG and ICO icon assets
 ```
 
